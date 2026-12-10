@@ -50,15 +50,7 @@ html.locked body>header,html.locked body>main,html.locked body>footer{display:no
 </style></head><body>
 <header><div class="wrap"><b>✂ Révise <span style="color:#7566c9">& Coud</span></b><span class="pill" style="float:right">Seconde Bac Pro MCC</span><h1>Apprends à ton rythme.</h1><p class="muted">Range tes cours par matière, transforme-les en quiz et révise jusqu’à maîtriser chaque notion.</p></div></header>
 <main class="wrap">
-<div id="musicDock" class="card" style="position:sticky;top:8px;z-index:50;padding:10px;margin:10px 0;background:#101010;border-color:#444">
-  <details>
-    <summary style="cursor:pointer;font-weight:700;list-style:none">♫ Écouter ma playlist — Gacha phase <span class="muted" style="font-weight:400">· Spotify</span></summary>
-    <div style="margin-top:10px">
-      <iframe title="Playlist Spotify Gacha phase" style="border-radius:12px;display:block;width:100%;height:352px;border:0" src="https://open.spotify.com/embed/playlist/63XBpdgs4MZWGJkosazuPh?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      <p class="muted" style="margin:8px 2px 0">Tu peux ouvrir Spotify pour écouter la playlist en entier si le lecteur intégré ne propose qu'un aperçu.</p>
-    </div>
-  </details>
-</div>
+
 <section id="home"><div class="pill">TON ESPACE DE RÉVISION</div><h2>Mes matières</h2><p class="muted">Choisis une matière pour ajouter un chapitre ou jouer.</p><div id="subjects" class="grid"></div><div class="card"><h2>Tous mes chapitres</h2><div id="allChapters"></div></div></section>
 <section id="subjectPage" class="hidden"><button class="secondary" onclick="home()">← Matières</button><div class="card"><div class="pill" id="subjectPill"></div><h2 id="subjectName"></h2><label>Nom du chapitre</label><input id="chapterName" placeholder="Ex. : Les matières textiles"><label>Colle ton cours</label><textarea id="courseText" placeholder="Colle ici le texte de ton cours..."></textarea><label>Importer un fichier .txt ou .md</label><input id="courseFile" type="file" accept=".txt,.md,text/plain"><button onclick="saveChapter()">Enregistrer le chapitre</button><button class="secondary" onclick="prepareQuiz()">Préparer un quiz avec ChatGPT</button><p class="muted">Les chapitres sont enregistrés dans le navigateur de cet appareil.</p></div><div class="card"><h3>Mes chapitres</h3><div id="chapterList"></div></div></section>
 <section id="promptPage" class="hidden"><button class="secondary" onclick="backSubject()">← Retour</button><div class="card"><h2>Créer le quiz avec ChatGPT</h2><p>Copie ces instructions, envoie-les dans ChatGPT, puis colle le JSON obtenu ci-dessous.</p><textarea id="promptText" readonly></textarea><button onclick="copyPrompt()">Copier les instructions</button><label>Colle ici le JSON du quiz</label><textarea id="jsonInput" placeholder='{"questions":[{"question":"...","choices":["...","..."],"answer":0,"explanation":"..."}]}'></textarea><button onclick="importQuiz()">Importer le quiz</button></div></section>
