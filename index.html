@@ -34,5 +34,13 @@ function startQuiz(id,only=false){let c=find(id);if(!c||!c.quiz.length)return;cu
 function question(){if(qi>=quiz.length)return finish();let q=quiz[qi];$("quizCount").textContent='Question '+(qi+1)+'/'+quiz.length+' · Score '+score;$("bar").style.width=(qi/quiz.length*100)+'%';$("quizArea").innerHTML='<div style="font-size:1.15rem;font-weight:750;margin:16px 0">'+esc(q.question)+'</div><div class="answers">'+q.choices.map((a,i)=>'<button class="answer" onclick="answer('+i+')">'+String.fromCharCode(65+i)+'. '+esc(a)+'</button>').join("")+'</div><div id="feedback"></div>'}
 function answer(i){let q=quiz[qi],bs=[...document.querySelectorAll(".answer")],ok=i===q.answer;bs.forEach(b=>b.disabled=true);if(ok){score++;bs[i].classList.add("correct")}else{bs[i].classList.add("wrong");bs[q.answer].classList.add("correct");missed.push(q)}$("feedback").innerHTML='<div class="card"><b>'+(ok?'Bonne réponse !':'Pas tout à fait.')+'</b><p>'+esc(q.explanation||('Bonne réponse : '+q.choices[q.answer]))+'</p><button onclick="qi++;question()">Continuer →</button></div>';$("quizCount").textContent='Question '+(qi+1)+'/'+quiz.length+' · Score '+score}
 function finish(){$("bar").style.width="100%";let pct=Math.round(score/quiz.length*100);$("quizCount").textContent="Terminé";$("quizArea").innerHTML='<div style="text-align:center;padding:18px"><div style="font-size:3rem">'+(pct===100?'🏆':pct>=70?'🌟':'📚')+'</div><h2>Quiz terminé !</h2><div style="font-size:2rem;font-weight:850">'+score+'/'+quiz.length+'</div><p class="muted">'+pct+'% de bonnes réponses</p>'+(missed.length?'<p>'+missed.length+' question(s) à revoir.</p><button onclick="startQuiz(\''+currentId+'\',true)">Rejouer les erreurs</button>':'<p>Tu as réussi toutes les questions !</p>')+'<button class="secondary" onclick="startQuiz(\''+currentId+'\')">Recommencer</button><button class="secondary" onclick="openChapter(\''+currentId+'\')">Retour au chapitre</button></div>'}
+
+fetch('./H1-histoire.md').then(r=>r.ok?r.text():null).then(content=>{
+  if(content && !data.chapters.some(c=>c.subject==="Histoire-Géographie & EMC" && c.title==="H1 — L’expansion du monde connu (XVe-XVIIIe siècle)")){
+    data.chapters.unshift({id:"h1-histoire-2026",subject:"Histoire-Géographie & EMC",title:"H1 — L’expansion du monde connu (XVe-XVIIIe siècle)",content,quiz:[]});
+    save();
+    render();
+  }
+}).catch(()=>{});
 render();
 </script></body></html>
