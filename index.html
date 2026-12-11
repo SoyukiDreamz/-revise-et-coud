@@ -9,7 +9,7 @@ header:after{content:"";position:absolute;right:7%;top:22px;width:78px;height:78
 header:before{content:"";position:absolute;z-index:1;right:calc(7% + 17px);top:10px;width:72px;height:72px;border-radius:50%;background:#030303}
 header .wrap{position:relative;z-index:2}
 header .muted{color:#aaa}
-header .pill{background:#f2f2f2;color:#050505}
+header .pill{background:#202020;color:#eee;border:1px solid #555}
 .wrap{max-width:950px;margin:auto}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:22px 0 5px;letter-spacing:-.04em}
 h2{margin:10px 0}
@@ -19,8 +19,8 @@ main{padding:22px 16px 60px}
 .card{background:#141414;border:1px solid #303030;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 7px 24px rgba(0,0,0,.28)}
 .subject{display:flex;gap:12px;align-items:flex-start}
 .emoji{font-size:1.6rem;background:#202020;color:#eee;border:1px solid #393939;padding:8px;border-radius:50%;filter:grayscale(1)}
-button,.filebtn{border:1px solid #eee;border-radius:10px;padding:11px 14px;background:#eee;color:#080808;font-weight:700;cursor:pointer;margin:4px 3px 4px 0}
-button.secondary{background:#1b1b1b;color:#eee;border:1px solid #555}
+button,.filebtn{border:1px solid #555;border-radius:10px;padding:11px 14px;background:#202020;color:#f2f2f2;font-weight:700;cursor:pointer;margin:4px 3px 4px 0}
+button.secondary{background:#111;color:#eee;border:1px solid #444}
 button.danger{background:#171717;color:#eee;border:1px dashed #888}
 button:disabled{opacity:.5;cursor:default}
 input,textarea{width:100%;padding:11px;border:1px solid #454545;border-radius:9px;margin:5px 0 12px;font:inherit;background:#101010;color:#f2f2f2}
@@ -30,7 +30,7 @@ textarea{min-height:130px}
 label{font-weight:700;font-size:.9rem}
 .hidden{display:none!important}
 .pill{display:inline-block;background:#eee;color:#080808;padding:4px 9px;border-radius:99px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
-.chapter{padding:12px 0;border-bottom:1px solid #303030;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chapter{padding:12px 0;border-bottom:1px solid #303030;display:flex;justify-content:space-between;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#111;border:1px solid #333;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:1.45rem}.small{font-size:.82rem;color:#aaa}.status-select{background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:8px}.bottom-nav{display:none}
 .answers{display:grid;gap:8px}
 .answer{background:#1a1a1a;color:#eee;border:1px solid #454545;text-align:left;width:100%}
 .answer.correct{background:#202020;color:#fff;border:2px solid #eee}
@@ -46,7 +46,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 .gate-box input{text-align:center;letter-spacing:.18em;font-weight:700}
 .gate-error{color:#eee;min-height:1.4em;font-size:.9rem}
 
-@media(max-width:520px){header:after{right:5%;top:22px;width:52px;height:52px}header:before{right:calc(5% + 12px);top:14px;width:48px;height:48px}header .pill{float:none!important;margin-top:8px}}
+@media(max-width:520px){main{padding-bottom:90px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px 5px}.stat b{font-size:1.2rem}.bottom-nav{position:fixed;z-index:100;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#080808;border-top:1px solid #333;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.bottom-nav button{flex:1;margin:0 3px;padding:9px 4px;font-size:.78rem}header:after{right:5%;top:22px;width:52px;height:52px}header:before{right:calc(5% + 12px);top:14px;width:48px;height:48px}header .pill{float:none!important;margin-top:8px}}
 </style></head><body>
 
 <style>
@@ -118,15 +118,15 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
   </div>
  </div>
 </div>
-<header><div class="wrap"><b>✂ Révise <span style="color:#7566c9">& Coud</span></b><span class="pill" style="float:right">Seconde Bac Pro MCC</span><h1>Apprends à ton rythme.</h1><p class="muted">Range tes cours par matière, transforme-les en quiz et révise jusqu’à maîtriser chaque notion.</p></div></header>
+<header><div class="wrap"><b>✂ Révise <span style="color:#eee">& Coud</span></b><span class="pill" style="float:right">Seconde Bac Pro MCC</span><h1>Apprends à ton rythme.</h1><p class="muted">Range tes cours par matière, transforme-les en quiz et révise jusqu’à maîtriser chaque notion.</p></div></header>
 <main class="wrap">
 
-<section id="home"><div class="pill">TON ESPACE DE RÉVISION</div><h2>Mes matières</h2><p class="muted">Choisis une matière pour ajouter un chapitre ou jouer.</p><div id="subjects" class="grid"></div><div class="card"><h2>Tous mes chapitres</h2><div id="allChapters"></div></div></section>
+<section id="home"><div class="pill">TON ESPACE DE RÉVISION</div><h2>Mon tableau de bord</h2><div class="stats"><div class="stat"><b id="statChapters">0</b><span class="small">Chapitres</span></div><div class="stat"><b id="statReady">0</b><span class="small">À réviser</span></div><div class="stat"><b id="statDone">0</b><span class="small">Maîtrisés</span></div></div><div class="card"><h3>Retrouver un cours</h3><input id="chapterSearch" type="search" placeholder="Rechercher un chapitre ou une matière..." oninput="renderChapters()"><div id="allChapters"></div></div><h2>Mes matières</h2><p class="muted">Choisis une matière pour ajouter un chapitre ou réviser.</p><div id="subjects" class="grid"></div></section>
 <section id="subjectPage" class="hidden"><button class="secondary" onclick="home()">← Matières</button><div class="card"><div class="pill" id="subjectPill"></div><h2 id="subjectName"></h2><label>Nom du chapitre</label><input id="chapterName" placeholder="Ex. : Les matières textiles"><label>Colle ton cours</label><textarea id="courseText" placeholder="Colle ici le texte de ton cours..."></textarea><label>Importer un fichier .txt ou .md</label><input id="courseFile" type="file" accept=".txt,.md,text/plain"><button onclick="saveChapter()">Enregistrer le chapitre</button><button class="secondary" onclick="prepareQuiz()">Préparer un quiz avec ChatGPT</button><p class="muted">Les nouveaux chapitres restent privés sur cet appareil. Les chapitres publiés dans la bibliothèque commune sont visibles par tous les visiteurs.</p></div><div class="card"><h3>Mes chapitres</h3><div id="chapterList"></div></div></section>
-<section id="promptPage" class="hidden"><button class="secondary" onclick="backSubject()">← Retour</button><div class="card"><h2>Créer les trois modes de révision</h2><p>Une seule demande prépare le QCM, les questions libres et les cartes mémoire à partir de tout ton cours. Copie les instructions, envoie-les dans ChatGPT, puis colle le JSON complet ici.</p><textarea id="promptText" readonly></textarea><button onclick="copyPrompt()">Copier les instructions</button><label>Colle ici le JSON du quiz</label><textarea id="jsonInput" placeholder='{"questions":[{"question":"...","choices":["...","..."],"answer":0,"explanation":"..."}]}'></textarea><button onclick="importQuiz()">Importer les trois modes</button></div></section>
+<section id="promptPage" class="hidden"><button class="secondary" onclick="backSubject()">← Retour</button><div class="card"><h2>Créer les trois modes de révision</h2><p>Le site prépare une seule demande qui crée les trois modes à partir de tout ton cours. Pour générer les questions, copie les instructions dans ChatGPT, puis colle sa réponse ici. Cette étape reste nécessaire car le site n’a pas de connexion IA intégrée.</p><textarea id="promptText" readonly></textarea><button onclick="copyPrompt()">Copier les instructions</button><label>Colle ici le résultat complet (JSON)</label><textarea id="jsonInput" placeholder='{"questions":[{"question":"...","choices":["...","..."],"answer":0,"explanation":"..."}]}'></textarea><button onclick="importQuiz()">Importer les trois modes</button></div></section>
 <section id="chapterPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card" id="chapterDetails"></div></section>
 <section id="quizPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card"><div class="pill" id="quizTitle"></div><p id="quizCount" class="muted"></p><div class="progress"><div id="bar"></div></div><div id="quizArea"></div></div></section>
-</main><footer>Révise & Coud · Pense à conserver une copie de tes cours ailleurs.</footer>
+</main><nav class="bottom-nav"><button onclick="home()">⌂ Accueil</button><button onclick="focusSearch()">⌕ Recherche</button><button onclick="showFavorites()">☆ Favoris</button></nav><footer>Révise & Coud · Pense à conserver une copie de tes cours ailleurs.</footer>
 
 
 
@@ -165,7 +165,10 @@ let data=(()=>{try{const saved=JSON.parse(localStorage.getItem("reviseCoudData")
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){localStorage.setItem("reviseCoudData",JSON.stringify(data))}
 function show(id){["home","subjectPage","promptPage","chapterPage","quizPage"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function render(){ $("subjects").innerHTML=subjects.map(s=>'<div class="card subject"><div class="emoji">'+s[1]+'</div><div><b>'+esc(s[0])+'</b><p class="muted">'+data.chapters.filter(c=>c.subject===s[0]).length+' chapitre(s)</p><button class="secondary" onclick="openSubject('+JSON.stringify(s[0]).replace(/"/g,"&quot;")+')">Ouvrir</button></div></div>').join("");$("allChapters").innerHTML=data.chapters.length?data.chapters.map(c=>'<div class="chapter"><span><b>'+esc(c.title)+'</b><br><small class="muted">'+esc(c.subject)+'</small></span><button class="secondary" onclick="openChapter(\''+c.id+'\')">Ouvrir</button></div>').join(""):'<p class="muted">Aucun chapitre enregistré.</p>'}
+function render(){ $("subjects").innerHTML=subjects.map(s=>'<div class="card subject"><div class="emoji">'+s[1]+'</div><div><b>'+esc(s[0])+'</b><p class="muted">'+data.chapters.filter(c=>c.subject===s[0]).length+' chapitre(s)</p><button class="secondary" onclick="openSubject('+JSON.stringify(s[0]).replace(/"/g,"&quot;")+')">Ouvrir</button></div></div>').join("");renderChapters();let total=data.chapters.length,ready=data.chapters.filter(c=>(c.status||"todo")!=="done").length;$("statChapters").textContent=total;$("statReady").textContent=ready;$("statDone").textContent=total-ready}
+function renderChapters(favoritesOnly=false){let q=($("chapterSearch")?.value||"").toLocaleLowerCase("fr").trim(),items=data.chapters.filter(c=>(!favoritesOnly||c.favorite)&&(!q||(c.title+" "+c.subject+" "+c.content).toLocaleLowerCase("fr").includes(q)));$("allChapters").innerHTML=items.length?items.map(c=>'<div class="chapter"><span><b>'+esc(c.title)+'</b><br><small class="muted">'+esc(c.subject)+' · '+(c.status==="done"?"Maîtrisé":c.status==="doing"?"En cours":"À réviser")+(c.favorite?" · ★ Favori":"")+'</small></span><button class="secondary" onclick="openChapter(\''+c.id+'\')">Ouvrir</button></div>').join(""):'<p class="muted">'+(favoritesOnly?"Aucun favori pour le moment.":"Aucun chapitre trouvé.")+'</p>'}
+function focusSearch(){home();$("chapterSearch").focus()}
+function showFavorites(){home();$("chapterSearch").value="";renderChapters(true)}
 function home(){render();show("home")}
 function openSubject(s){currentSubject=s;$("subjectName").textContent=s;$("subjectPill").textContent="MATIÈRE";$("chapterName").value="";$("courseText").value="";$("courseFile").value="";listChapters();show("subjectPage")}
 $("courseFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>1500000){alert("Fichier trop volumineux (maximum 1,5 Mo).");return}$("courseText").value=await f.text();if(!$("chapterName").value)$("chapterName").value=f.name.replace(/\.[^.]+$/,"")};
@@ -179,9 +182,9 @@ function openChapter(id){
  '<div class="card"><b>② Questions libres</b><p class="muted">Réponds avec tes propres mots. Questions distinctes du QCM.</p>'+(fq.length?'<button onclick="startFreeMode(\''+id+'\')">Jouer aux questions libres ('+fq.length+')</button>':'<p class="muted">Aucune question libre créée.</p>')+'<button class="secondary" onclick="prepareFreeQuestions(\''+id+'\')">Créer des questions libres</button></div>'+
  '<div class="card"><b>③ Cartes mémoire</b><p class="muted">Essaie de retrouver la réponse avant de retourner la carte.</p>'+(fc.length?'<button onclick="startFlashcards(\''+id+'\')">Réviser avec les cartes ('+fc.length+')</button>':'<p class="muted">Aucune carte mémoire créée.</p>')+'<button class="secondary" onclick="prepareFlashcards(\''+id+'\')">Créer des cartes mémoire</button></div>'+
  '<h3>Contenu du cours</h3><pre style="white-space:pre-wrap;font:inherit">'+esc(c.content)+'</pre>'+(c.shared?'':'<button class="danger" onclick="deleteChapter(\''+id+'\')">Supprimer ce chapitre</button>');
- show("chapterPage")
+ $("chapterDetails").innerHTML+='<div class="card"><h3>Suivi du chapitre</h3><select class="status-select" onchange="setChapterStatus(\\''+id+'\\',this.value)"><option value="todo" '+((c.status||"todo")==="todo"?"selected":"") +'>À réviser</option><option value="doing" '+(c.status==="doing"?"selected":"") +'>En cours</option><option value="done" '+(c.status==="done"?"selected":"") +'>Maîtrisé</option></select> <button class="secondary" onclick="toggleFavorite(\\''+id+'\\')">'+(c.favorite?"★ Retirer des favoris":"☆ Ajouter aux favoris")+'</button></div>';\n show("chapterPage")
 }
-function deleteChapter(id){if(confirm("Supprimer ce chapitre et son quiz ?")){data.chapters=data.chapters.filter(c=>c.id!==id);save();home()}}
+function setChapterStatus(id,status){let c=find(id);if(!c)return;c.status=status;save();render()}function toggleFavorite(id){let c=find(id);if(!c)return;c.favorite=!c.favorite;save();openChapter(id)}\nfunction deleteChapter(id){if(confirm("Supprimer ce chapitre et son quiz ?")){data.chapters=data.chapters.filter(c=>c.id!==id);save();home()}}
 function prepareAllModes(id=currentId){
  currentId=id;currentMode="all";let c=find(currentId);if(!c)return alert("Chapitre introuvable.");
  const existing={qcm:(c.quiz||[]).map(q=>q.question),libres:(c.freeQuestions||[]).map(q=>q.question),cartes:(c.flashcards||[]).map(f=>f.front)};
