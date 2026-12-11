@@ -128,31 +128,40 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 <section id="quizPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card"><div class="pill" id="quizTitle"></div><p id="quizCount" class="muted"></p><div class="progress"><div id="bar"></div></div><div id="quizArea"></div></div></section>
 </main><footer>Révise & Coud · Pense à conserver une copie de tes cours ailleurs.</footer>
 
+
+
+<script>
+window.chooseCat = function(type) {
+  const catStep = document.getElementById("catStep");
+  const nameStep = document.getElementById("nameStep");
+  const feedback = document.getElementById("catFeedback");
+  if (type === "tuxedo") {
+    if (catStep) catStep.classList.add("hidden");
+    if (nameStep) nameStep.classList.remove("hidden");
+    const input = document.getElementById("catName");
+    if (input) input.focus();
+  } else if (feedback) {
+    feedback.textContent = "Ce n’est pas le bon chat. Essaie encore !";
+  }
+};
+window.checkCatName = function() {
+  const input = document.getElementById("catName");
+  const feedback = document.getElementById("nameFeedback");
+  const name = input ? input.value.trim().toLocaleLowerCase("fr") : "";
+  if (name === "ninja") {
+    const gate = document.getElementById("catGate");
+    if (gate) gate.classList.add("hidden");
+  } else {
+    if (feedback) feedback.textContent = "Ce n’est pas son nom. Réessaie !";
+    if (input) { input.value = ""; input.focus(); }
+  }
+};
+</script>
 <script>
 
 
-function chooseCat(type){
- if(type==="tuxedo"){
-  $("catStep").classList.add("hidden");
-  $("nameStep").classList.remove("hidden");
-  $("catName").focus();
- }else{
-  $("catFeedback").textContent="Ce n’est pas le bon chat. Essaie encore !";
- }
-}
-function checkCatName(){
- const name=$("catName").value.trim().toLocaleLowerCase("fr");
- if(name==="ninja"){
-  $("catGate").classList.add("hidden");
- }else{
-  $("nameFeedback").textContent="Ce n’est pas son nom. Réessaie !";
-  $("catName").value="";
-  $("catName").focus();
- }
-}
-
 const subjects=[["Français","📖"],["Histoire-Géographie & EMC","🌍"],["Mathématiques","📐"],["Physique-Chimie","🧪"],["Anglais","🇬🇧"],["Prévention Santé Environnement (PSE)","🩺"],["Économie-Gestion","💼"],["Arts appliqués & cultures artistiques","🎨"],["Préparation d’un produit","🧵"],["Réalisation et contrôle d’un produit","🪡"],["Environnement écoresponsable & collectif de travail","♻️"],["Éducation physique et sportive (EPS)","🏃"],["Option / autre matière","✨"]];
-let data=JSON.parse(localStorage.getItem("reviseCoudData")||'{"chapters":[]}'),currentSubject="",currentId=null,quiz=[],qi=0,score=0,missed=[],currentMode="quiz",freeScore=0,freeIndex=0,freeQuestions=[],freeResults=[],flashcards=[],flashIndex=0,flashScore=0;
+let data=(()=>{try{const saved=JSON.parse(localStorage.getItem("reviseCoudData")||'{"chapters":[]}');return saved&&Array.isArray(saved.chapters)?saved:{chapters:[]}}catch(error){return {chapters:[]}}})(),currentSubject="",currentId=null,quiz=[],qi=0,score=0,missed=[],currentMode="quiz",freeScore=0,freeIndex=0,freeQuestions=[],freeResults=[],flashcards=[],flashIndex=0,flashScore=0;
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){localStorage.setItem("reviseCoudData",JSON.stringify(data))}
 function show(id){["home","subjectPage","promptPage","chapterPage","quizPage"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
