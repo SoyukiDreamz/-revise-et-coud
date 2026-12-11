@@ -48,6 +48,76 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 
 @media(max-width:520px){header:after{right:5%;top:22px;width:52px;height:52px}header:before{right:calc(5% + 12px);top:14px;width:48px;height:48px}header .pill{float:none!important;margin-top:8px}}
 </style></head><body>
+
+<style>
+.cat-gate{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:#080808;overflow:auto}
+.cat-gate-box{width:min(100%,620px);background:#141414;border:1px solid #393939;border-radius:22px;padding:24px;text-align:center;box-shadow:0 12px 40px #0009}
+.cat-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.cat-choice{background:#202020!important;color:#f5f5f5!important;border:1px solid #555!important;border-radius:16px!important;padding:12px 6px!important;margin:0!important;min-width:0}
+.cat-choice svg{display:block;width:100%;max-width:125px;height:auto;margin:0 auto 8px}
+.cat-choice span{display:block;font-size:.9rem}
+.cat-gate input{letter-spacing:normal;text-align:center}
+.cat-feedback{min-height:1.5em;color:#ddd;font-size:.9rem}
+@media(max-width:420px){.cat-gate-box{padding:16px}.cat-options{gap:6px}.cat-choice{font-size:.82rem}}
+</style>
+<div class="cat-gate" id="catGate">
+ <div class="cat-gate-box">
+  <div id="catStep">
+   <div style="font-size:2rem">☾</div>
+   <h2>Choisis le bon chat</h2>
+   <p class="muted">Quel est le chat qui ouvre la porte ?</p>
+   <div class="cat-options">
+    <button class="cat-choice" onclick="chooseCat('tuxedo')">
+     <svg viewBox="0 0 120 112" role="img" aria-label="Chat noir et blanc dessiné">
+      <path d="M22 44 17 10 43 27 Q60 19 77 27 L103 10 98 47 Q109 62 103 83 Q95 107 60 107 Q25 107 17 83 Q11 62 22 44Z" fill="#f3f3f3" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M22 43 20 17 41 33 46 53 33 63 17 60Z M98 43 100 17 79 33 74 53 87 63 103 60Z" fill="#151515"/>
+      <path d="M34 61 Q39 52 48 59 L47 77 Q39 83 32 74Z M72 59 Q81 52 86 61 L88 74 Q80 83 73 77Z" fill="#111"/>
+      <path d="M48 75 Q60 85 72 75 L80 101 40 101Z" fill="#111"/>
+      <path d="M55 77 Q60 73 65 77 L60 83Z" fill="#d88c98"/>
+      <path d="M60 83 Q55 91 48 88 M60 83 Q65 91 72 88" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M39 82 9 77 M39 88 8 91 M81 82 111 77 M81 88 112 91" stroke="#111" stroke-width="1.7" stroke-linecap="round"/>
+     </svg>
+     <span>Noir et blanc</span>
+    </button>
+    <button class="cat-choice" onclick="chooseCat('beige')">
+     <svg viewBox="0 0 120 112" role="img" aria-label="Chat beige dessiné">
+      <path d="M22 44 17 10 43 27 Q60 19 77 27 L103 10 98 47 Q109 62 103 83 Q95 107 60 107 Q25 107 17 83 Q11 62 22 44Z" fill="#c9a77c" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M34 61 Q39 52 48 59 L47 77 Q39 83 32 74Z M72 59 Q81 52 86 61 L88 74 Q80 83 73 77Z" fill="#171717"/>
+      <path d="M46 78 Q60 91 74 78 Q70 101 60 101 Q50 101 46 78Z" fill="#f0dfc8"/>
+      <path d="M55 77 Q60 73 65 77 L60 83Z" fill="#d88c98"/>
+      <path d="M60 83 Q55 91 48 88 M60 83 Q65 91 72 88" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M39 82 9 77 M39 88 8 91 M81 82 111 77 M81 88 112 91" stroke="#111" stroke-width="1.7" stroke-linecap="round"/>
+     </svg>
+     <span>Beige</span>
+    </button>
+    <button class="cat-choice" onclick="chooseCat('calico')">
+     <svg viewBox="0 0 120 112" role="img" aria-label="Chat calico dessiné">
+      <path d="M22 44 17 10 43 27 Q60 19 77 27 L103 10 98 47 Q109 62 103 83 Q95 107 60 107 Q25 107 17 83 Q11 62 22 44Z" fill="#f2eee5" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M22 43 20 17 43 31 48 48 34 57 17 59Z" fill="#171717"/>
+      <path d="M98 43 100 17 78 31 73 48 87 58 103 59Z" fill="#c8793f"/>
+      <path d="M35 59 Q43 50 50 60 L47 76 Q39 82 32 73Z M72 59 Q81 51 87 61 L88 74 Q80 83 73 77Z" fill="#171717"/>
+      <path d="M48 78 Q60 88 72 78 L79 101 41 101Z" fill="#c8793f"/>
+      <path d="M55 77 Q60 73 65 77 L60 83Z" fill="#d88c98"/>
+      <path d="M60 83 Q55 91 48 88 M60 83 Q65 91 72 88" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M39 82 9 77 M39 88 8 91 M81 82 111 77 M81 88 112 91" stroke="#111" stroke-width="1.7" stroke-linecap="round"/>
+     </svg>
+     <span>Calico</span>
+    </button>
+   </div>
+   <div class="cat-feedback" id="catFeedback" aria-live="polite"></div>
+  </div>
+  <div id="nameStep" class="hidden">
+   <div style="font-size:2rem">🐾</div>
+   <h2>Bien joué !</h2>
+   <p class="muted">Comment s’appelle le chat noir et blanc ?</p>
+   <form onsubmit="event.preventDefault();checkCatName()">
+    <input id="catName" type="text" placeholder="Nom du chat" autocomplete="off" required>
+    <button type="submit" style="width:100%">Entrer</button>
+   </form>
+   <div class="cat-feedback" id="nameFeedback" aria-live="polite"></div>
+  </div>
+ </div>
+</div>
 <header><div class="wrap"><b>✂ Révise <span style="color:#7566c9">& Coud</span></b><span class="pill" style="float:right">Seconde Bac Pro MCC</span><h1>Apprends à ton rythme.</h1><p class="muted">Range tes cours par matière, transforme-les en quiz et révise jusqu’à maîtriser chaque notion.</p></div></header>
 <main class="wrap">
 
@@ -59,6 +129,27 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 </main><footer>Révise & Coud · Pense à conserver une copie de tes cours ailleurs.</footer>
 
 <script>
+
+
+function chooseCat(type){
+ if(type==="tuxedo"){
+  $("catStep").classList.add("hidden");
+  $("nameStep").classList.remove("hidden");
+  $("catName").focus();
+ }else{
+  $("catFeedback").textContent="Ce n’est pas le bon chat. Essaie encore !";
+ }
+}
+function checkCatName(){
+ const name=$("catName").value.trim().toLocaleLowerCase("fr");
+ if(name==="ninja"){
+  $("catGate").classList.add("hidden");
+ }else{
+  $("nameFeedback").textContent="Ce n’est pas son nom. Réessaie !";
+  $("catName").value="";
+  $("catName").focus();
+ }
+}
 
 const subjects=[["Français","📖"],["Histoire-Géographie & EMC","🌍"],["Mathématiques","📐"],["Physique-Chimie","🧪"],["Anglais","🇬🇧"],["Prévention Santé Environnement (PSE)","🩺"],["Économie-Gestion","💼"],["Arts appliqués & cultures artistiques","🎨"],["Préparation d’un produit","🧵"],["Réalisation et contrôle d’un produit","🪡"],["Environnement écoresponsable & collectif de travail","♻️"],["Éducation physique et sportive (EPS)","🏃"],["Option / autre matière","✨"]];
 let data=JSON.parse(localStorage.getItem("reviseCoudData")||'{"chapters":[]}'),currentSubject="",currentId=null,quiz=[],qi=0,score=0,missed=[],currentMode="quiz",freeScore=0,freeIndex=0,freeQuestions=[],freeResults=[],flashcards=[],flashIndex=0,flashScore=0;
