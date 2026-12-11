@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Révise & Coud</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Révise & Coud</title>
 <style>
 :root{--ink:#f2f2f2;--muted:#a5a5a5;--accent:#f0f0f0;--soft:#202020;--line:#353535}
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 .gate-box h2{margin:8px 0}
 .gate-box input{text-align:center;letter-spacing:.18em;font-weight:700}
 .gate-error{color:#eee;min-height:1.4em;font-size:.9rem}
-html.locked body>header,html.locked body>main,html.locked body>footer{display:none!important}
+
 @media(max-width:520px){header:after{right:5%;top:22px;width:52px;height:52px}header:before{right:calc(5% + 12px);top:14px;width:48px;height:48px}header .pill{float:none!important;margin-top:8px}}
 </style></head><body>
 <header><div class="wrap"><b>✂ Révise <span style="color:#7566c9">& Coud</span></b><span class="pill" style="float:right">Seconde Bac Pro MCC</span><h1>Apprends à ton rythme.</h1><p class="muted">Range tes cours par matière, transforme-les en quiz et révise jusqu’à maîtriser chaque notion.</p></div></header>
@@ -57,9 +57,9 @@ html.locked body>header,html.locked body>main,html.locked body>footer{display:no
 <section id="chapterPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card" id="chapterDetails"></div></section>
 <section id="quizPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card"><div class="pill" id="quizTitle"></div><p id="quizCount" class="muted"></p><div class="progress"><div id="bar"></div></div><div id="quizArea"></div></div></section>
 </main><footer>Révise & Coud · Pense à conserver une copie de tes cours ailleurs.</footer>
-<div class="gate" id="gate"><div class="gate-box"><div class="emoji">☾</div><h2>Bienvenue sur Révise & Coud</h2><p class="muted">Entre le code d’accès pour ouvrir ton espace de révision.</p><form onsubmit="event.preventDefault();enterSite()"><input id="accessCode" type="password" placeholder="Code d’accès" autocomplete="off" required><button type="submit" style="width:100%;margin:8px 0">Entrer</button></form><div class="gate-error" id="gateError" aria-live="polite"></div></div></div>
+
 <script>
-function enterSite(){const code=document.getElementById("accessCode").value.trim().toLowerCase();if(code==="couture"){document.documentElement.classList.remove("locked");document.getElementById("gate").classList.add("hidden");document.getElementById("gateError").textContent=""}else{document.getElementById("gateError").textContent="Code incorrect. Réessaie.";document.getElementById("accessCode").value="";document.getElementById("accessCode").focus()}}
+
 const subjects=[["Français","📖"],["Histoire-Géographie & EMC","🌍"],["Mathématiques","📐"],["Physique-Chimie","🧪"],["Anglais","🇬🇧"],["Prévention Santé Environnement (PSE)","🩺"],["Économie-Gestion","💼"],["Arts appliqués & cultures artistiques","🎨"],["Préparation d’un produit","🧵"],["Réalisation et contrôle d’un produit","🪡"],["Environnement écoresponsable & collectif de travail","♻️"],["Éducation physique et sportive (EPS)","🏃"],["Option / autre matière","✨"]];
 let data=JSON.parse(localStorage.getItem("reviseCoudData")||'{"chapters":[]}'),currentSubject="",currentId=null,quiz=[],qi=0,score=0,missed=[],currentMode="quiz",freeScore=0,freeIndex=0,freeQuestions=[],freeResults=[],flashcards=[],flashIndex=0,flashScore=0;
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
