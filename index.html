@@ -287,4 +287,31 @@ fetch('./shared-chapters.json').then(r=>r.ok?r.json():null).then(shared=>{
  }
 }).catch(()=>{render()});
 render();
+
+const RC_THEME_KEY="rcThemesV1",RC_ACTIVE_KEY="rcActiveThemeV1";
+const rcThemeDefaults=[
+{name:"Nocturne",character:"Ton compagnon",image:"",bg:"#090909",card:"#171717",text:"#f2f2f2",accent:"#b9a2df",high:"Tu as assuré ! Tes efforts ont payé. Continue comme ça !",mid:"Bien joué ! Tu avances, continue à t'entraîner.",low:"Ce n'est pas grave. On reprend les notions difficiles ensemble. Tu peux progresser."},
+{name:"Rose poudré",character:"Ton compagnon",image:"",bg:"#241b20",card:"#35272f",text:"#fff0f4",accent:"#e7a9bf",high:"Magnifique travail ! Tu peux être fier de toi !",mid:"C'est un bon début. Continue, tu es sur la bonne voie.",low:"Une note ne définit pas tes capacités. On réessaie tranquillement."},
+{name:"Bleu porcelaine",character:"Ton compagnon",image:"",bg:"#101d2a",card:"#1b2b3b",text:"#edf6ff",accent:"#9fc8e8",high:"Excellent ! Tu maîtrises de mieux en mieux ton cours !",mid:"Bon travail. Encore un peu de pratique et ce sera acquis.",low:"Pas de découragement : chaque erreur t'aide à apprendre."}
+];
+function rcReadThemes(){try{const x=JSON.parse(localStorage.getItem(RC_THEME_KEY)||"null");return Array.isArray(x)?x:[]}catch(e){return []}}
+function rcActiveTheme(){try{return JSON.parse(localStorage.getItem(RC_ACTIVE_KEY)||"null")}catch(e){return null}}
+function rcThemeForm(t){t=t||rcThemeDefaults[0];$("thName").value=t.name||"";$("thCharacter").value=t.character||"";$("thImage").value=t.image||"";$("thBg").value=t.bg||"#090909";$("thCard").value=t.card||"#171717";$("thText").value=t.text||"#f2f2f2";$("thAccent").value=t.accent||"#b9a2df";$("thHigh").value=t.high||"";$("thMid").value=t.mid||"";$("thLow").value=t.low||""}
+function rcThemeFromForm(){return {id:"theme-"+Date.now(),name:$("thName").value.trim()||"Mon thème",character:$("thCharacter").value.trim()||"Ton compagnon",image:$("thImage").value.trim(),bg:$("thBg").value,card:$("thCard").value,text:$("thText").value,accent:$("thAccent").value,high:$("thHigh").value.trim(),mid:$("thMid").value.trim(),low:$("thLow").value.trim()}}
+function rcApplyTheme(t){if(!t)return;localStorage.setItem(RC_ACTIVE_KEY,JSON.stringify(t));document.body.classList.add("rc-themed");document.documentElement.style.setProperty("--rc-bg",t.bg||"#090909");document.documentElement.style.setProperty("--rc-card",t.card||"#171717");document.documentElement.style.setProperty("--rc-text",t.text||"#f2f2f2");document.documentElement.style.setProperty("--rc-accent",t.accent||"#b9a2df");renderThemeSaved()}
+function applyThemeForm(){rcApplyTheme(rcThemeFromForm());alert("Thème appliqué !")}
+function saveTheme(){const t=rcThemeFromForm(),all=rcReadThemes(),i=all.findIndex(x=>x.name===t.name);if(i>=0){t.id=all[i].id;all[i]=t}else all.push(t);localStorage.setItem(RC_THEME_KEY,JSON.stringify(all));rcApplyTheme(t);alert("Thème enregistré !")}
+function renderThemeSaved(){const el=$("themeSaved");if(!el)return;const all=rcReadThemes();el.innerHTML=all.length?all.map(t=>'<div class="chapter"><b>'+esc(t.name)+'</b><button class="secondary" onclick="useSavedTheme(\''+t.id+'\')">Utiliser</button><button class="secondary" onclick="editSavedTheme(\''+t.id+'\')">Modifier</button><button class="danger" onclick="removeSavedTheme(\''+t.id+'\')">Supprimer</button></div>').join(""):'<p class="muted">Aucun thème enregistré.</p>'}
+function useSavedTheme(id){const t=rcReadThemes().find(x=>x.id===id);if(t)rcApplyTheme(t)}
+function editSavedTheme(id){const t=rcReadThemes().find(x=>x.id===id);if(t)rcThemeForm(t)}
+function removeSavedTheme(id){if(!confirm("Supprimer ce thème ?"))return;localStorage.setItem(RC_THEME_KEY,JSON.stringify(rcReadThemes().filter(x=>x.id!==id)));if(rcActiveTheme()&&rcActiveTheme().id===id){localStorage.removeItem(RC_ACTIVE_KEY);document.body.classList.remove("rc-themed")}renderThemeSaved()}
+function openThemePage(){show("themePage");$("themePresets").innerHTML=rcThemeDefaults.map((t,i)=>'<button class="secondary" onclick="chooseThemePreset('+i+')">'+esc(t.name)+'</button>').join("");renderThemeSaved();if(!rcReadThemes().length)rcThemeForm(rcThemeDefaults[0])}
+function chooseThemePreset(i){rcThemeForm(rcThemeDefaults[i])}
+function appendCharacterReward(grade){const t=rcActiveTheme();if(!t)return;const msg=grade>=16?t.high:grade>=10?t.mid:t.low;if(!msg)return;const box=document.createElement("div");box.className="character-reward";let img="";if(t.image)img='<img src="'+esc(t.image)+'" alt="'+esc(t.character||"Personnage")+'" onerror="this.style.display=\'none\'">';box.innerHTML=img+'<b>'+esc(t.character||"Ton compagnon")+'</b><p>'+esc(msg)+'</p>';const area=$("quizArea");if(area&&!area.querySelector(".character-reward"))area.appendChild(box)}
+const rcOldShow=show;show=function(id){rcOldShow(id);$("themePage").classList.toggle("hidden",id!=="themePage")};
+const rcOldFinish=finish;finish=function(){rcOldFinish();appendCharacterReward(Math.round(score/Math.max(1,quiz.length)*200)/10)};
+const rcOldFreeFinish=finishFreeMode;finishFreeMode=function(){rcOldFreeFinish();appendCharacterReward(Math.round(freeScore/Math.max(1,freeQuestions.length)*200)/10)};
+const rcOldSubmitEvaluation=submitEvaluation;submitEvaluation=function(){rcOldSubmitEvaluation();const m=$("quizArea").innerText.match(/(\d+(?:[,.]\d+)?)\s*\/20/);if(m)appendCharacterReward(Number(m[1].replace(",",".")))};
+(function(){const t=rcActiveTheme();if(t)rcApplyTheme(t);else localStorage.setItem(RC_THEME_KEY,JSON.stringify(rcThemeDefaults));})();
+
 </script></body></html>
