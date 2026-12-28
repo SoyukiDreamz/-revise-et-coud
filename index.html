@@ -160,7 +160,7 @@ window.checkCatName = function() {
 <script>
 
 
-const subjects=[["Français","📖"],["Histoire-Géographie & EMC","🌍"],["Mathématiques","📐"],["Physique-Chimie","🧪"],["Anglais","🇬🇧"],["Prévention Santé Environnement (PSE)","🩺"],["Économie-Gestion","💼"],["Arts appliqués & cultures artistiques","🎨"],["Préparation d’un produit","🧵"],["Réalisation et contrôle d’un produit","🪡"],["Environnement écoresponsable & collectif de travail","♻️"],["Éducation physique et sportive (EPS)","🏃"],["Option / autre matière","✨"]];
+const subjects=[["Français","📖"],["Histoire-Géographie & EMC","🌍"],["Mathématiques","📐"],["Physique-Chimie","🧪"],["Anglais","🇬🇧"],["Prévention Santé Environnement (PSE)","🩺"],["Économie-Gestion","💼"],["Arts appliqués & cultures artistiques","🎨"],["Pratique professionnelle","🧶"],["Préparation d’un produit","🧵"],["Réalisation et contrôle d’un produit","🪡"],["Environnement écoresponsable & collectif de travail","♻️"],["Éducation physique et sportive (EPS)","🏃"],["Option / autre matière","✨"]];
 let data=(()=>{try{const saved=JSON.parse(localStorage.getItem("reviseCoudData")||'{"chapters":[]}');return saved&&Array.isArray(saved.chapters)?saved:{chapters:[]}}catch(error){return {chapters:[]}}})(),currentSubject="",currentId=null,quiz=[],qi=0,score=0,missed=[],currentMode="quiz",freeScore=0,freeIndex=0,freeQuestions=[],freeResults=[],flashcards=[],flashIndex=0,flashScore=0,evaluationQuestions=[],evaluationAnswers=[];
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){localStorage.setItem("reviseCoudData",JSON.stringify(data))}
