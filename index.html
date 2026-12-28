@@ -130,6 +130,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 <section id="quizPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card"><div class="pill" id="quizTitle"></div><p id="quizCount" class="muted"></p><div class="progress"><div id="bar"></div></div><div id="quizArea"></div></div></section>
 <section id="themePage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card"><div class="pill">PERSONNALISATION</div><h2>Mon atelier de thèmes</h2><p class="muted">Crée un univers inspiré de tes personnages préférés. Tes thèmes restent enregistrés sur cet appareil.</p><div id="themePresets" class="grid"></div><label>Nom du thème</label><input id="thName" placeholder="Ex. : Mon personnage préféré"><label>Nom du personnage</label><input id="thCharacter" placeholder="Nom du personnage"><label>Illustration (URL ou chemin dans le dépôt)</label><input id="thImage" placeholder="assets/themes/personnage.png"><div class="grid"><div><label>Fond</label><input id="thBg" type="color" value="#090909"></div><div><label>Cartes</label><input id="thCard" type="color" value="#171717"></div><div><label>Texte</label><input id="thText" type="color" value="#f2f2f2"></div><div><label>Accent</label><input id="thAccent" type="color" value="#c9b6e4"></div></div><label>Message pour une note de 16 à 20</label><textarea id="thHigh" rows="2"></textarea><label>Message pour une note de 10 à 15,9</label><textarea id="thMid" rows="2"></textarea><label>Message pour une note inférieure à 10</label><textarea id="thLow" rows="2"></textarea><button onclick="saveTheme()">Enregistrer ce thème</button><button class="secondary" onclick="applyThemeForm()">Appliquer</button></div><div class="card"><h3>Mes thèmes enregistrés</h3><div id="themeSaved"></div></div></section>
 <section id="toolsPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button>
+ <div class="card" id="coutureAiCard"><div class="pill">INTELLIGENCE ARTIFICIELLE</div><h2>✧ Couture AI</h2><p class="muted">Une véritable IA pour t'expliquer tes cours, t'interroger et corriger tes réponses. Le serveur sécurisé doit encore être connecté.</p><div id="coutureAiStatus" class="muted" role="status">Serveur à connecter pour activer l'IA.</div><div id="coutureAiMessages" class="chapter" aria-live="polite" style="min-height:90px;white-space:pre-wrap">Bonjour ! Je suis Couture AI. Je pourrai t'aider à réviser dès que le serveur sera connecté.</div><textarea id="coutureAiQuestion" rows="3" maxlength="1500" placeholder="Pose une question sur ton cours..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();coutureAiSend()}"></textarea><button id="coutureAiSendButton" onclick="coutureAiSend()" disabled>Envoyer</button><button class="secondary" onclick="coutureAiClear()">Nouvelle conversation</button><p class="muted">Les conversations ne sont pas sauvegardées sur le site. Évite d'envoyer des informations personnelles.</p></div>
  <div class="card"><div class="pill">ASSISTANT GRATUIT</div><h2>Assistant de révision local</h2><p class="muted">Pose une question sur un chapitre : l’assistant recherche les passages utiles dans tes cours enregistrés. Il fonctionne sans clé API, mais ce n’est pas un modèle génératif.</p><select id="toolAiCourse"></select><input id="toolAiQuestion" placeholder="Ex. : Quelle est la différence entre fibre naturelle et synthétique ?"><button onclick="toolAskAI()">Chercher dans mes cours</button><div id="toolAiAnswer" class="chapter"></div></div><div class="card"><div class="pill">ORGANISATION</div><h2>Mon planning de révision</h2><label>À réviser</label><input id="toolPlanTitle" placeholder="Ex. : Revoir les fibres textiles"><label>Date</label><input id="toolPlanDate" type="date"><button onclick="toolAddPlan()">Ajouter au planning</button><div id="toolPlanList"></div></div>
  <div class="card"><div class="pill">LEXIQUE</div><h2>Dictionnaire textile</h2><input id="toolDictSearch" placeholder="Rechercher un terme..." oninput="toolRenderDict()"><div id="toolDictList"></div></div>
  <div class="card"><div class="pill">ATELIER</div><h2>Mes vérifications couture</h2><div id="toolChecklist"></div></div>
@@ -352,4 +353,39 @@ const rcShowWithTools=show;show=function(id){rcShowWithTools(id);$("toolsPage").
 
 function toolAskAI(){const id=$("toolAiCourse").value,q=$("toolAiQuestion").value.trim().toLocaleLowerCase("fr");if(!q){$("toolAiAnswer").textContent="Écris une question.";return}const list=data.chapters.filter(c=>!id||c.id===id);const terms=q.split(/[^a-zà-ÿ0-9]+/).filter(w=>w.length>3);let matches=[];for(const c of list){for(const line of (c.content||"").split(/\n+/)){const clean=line.replace(/^#+\s*/,"").replace(/[>*_]/g,"").trim();if(clean.length<25)continue;const score=terms.reduce((n,w)=>n+(clean.toLocaleLowerCase("fr").includes(w)?1:0),0);if(score)matches.push({clean,score,title:c.title})}}matches.sort((a,b)=>b.score-a.score);$("toolAiAnswer").textContent=matches.length?matches.slice(0,5).map(x=>"• "+x.clean+" ( "+x.title+" )").join("\n\n"):"Je n'ai pas trouvé de passage correspondant. Essaie d'autres mots ou sélectionne un autre chapitre."}
 
+
+const COUTURE_AI_ENDPOINT = "";
+let coutureAiHistory = [];
+function coutureAiClear(){
+  coutureAiHistory=[];
+  $("coutureAiMessages").textContent="Nouvelle conversation. Que veux-tu réviser ?";
+  $("coutureAiStatus").textContent=COUTURE_AI_ENDPOINT?"Prête à répondre.":"Serveur à connecter pour activer l'IA.";
+}
+function coutureAiAddMessage(role,content){
+  const box=$("coutureAiMessages"),item=document.createElement("div");
+  item.style.cssText="padding:10px;margin:8px 0;border-radius:10px;background:"+(role==="user"?"#252525":"#171717")+";white-space:pre-wrap";
+  const strong=document.createElement("b");strong.textContent=(role==="user"?"Toi":"Couture AI")+" : ";
+  const span=document.createElement("span");span.textContent=content;
+  item.append(strong,span);box.append(item);box.scrollTop=box.scrollHeight;
+}
+async function coutureAiSend(){
+  const input=$("coutureAiQuestion"),button=$("coutureAiSendButton"),question=input.value.trim();
+  if(!question)return;
+  if(!COUTURE_AI_ENDPOINT){$("coutureAiStatus").textContent="Le serveur sécurisé n'est pas encore déployé. L'interface est prête, mais l'IA ne peut pas répondre pour le moment.";return;}
+  const courseId=$("toolAiCourse").value,course=data.chapters.find(c=>c.id===courseId);
+  const title=course?course.title:"Révision générale";
+  const content=course?(course.content||"").slice(0,10000):data.chapters.map(c=>"## "+c.title+"\n"+(c.content||"").slice(0,1600)).join("\n\n").slice(0,10000);
+  coutureAiAddMessage("user",question);input.value="";button.disabled=true;
+  $("coutureAiStatus").textContent="Couture AI réfléchit…";
+  try{
+    const response=await fetch(COUTURE_AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,courseTitle:title,courseContent:content,history:coutureAiHistory})});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Le service est indisponible.");
+    const answer=String(result.answer||"Je n'ai pas reçu de réponse.");
+    coutureAiAddMessage("assistant",answer);
+    coutureAiHistory.push({role:"user",content:question},{role:"assistant",content:answer});coutureAiHistory=coutureAiHistory.slice(-6);
+    $("coutureAiStatus").textContent="Réponse reçue.";
+  }catch(error){$("coutureAiStatus").textContent=error.message||"Impossible de joindre le serveur. Réessaie plus tard.";}
+  finally{button.disabled=false;input.focus();}
+}
 </script></body></html>
