@@ -354,7 +354,7 @@ const rcShowWithTools=show;show=function(id){rcShowWithTools(id);$("toolsPage").
 function toolAskAI(){const id=$("toolAiCourse").value,q=$("toolAiQuestion").value.trim().toLocaleLowerCase("fr");if(!q){$("toolAiAnswer").textContent="Écris une question.";return}const list=data.chapters.filter(c=>!id||c.id===id);const terms=q.split(/[^a-zà-ÿ0-9]+/).filter(w=>w.length>3);let matches=[];for(const c of list){for(const line of (c.content||"").split(/\n+/)){const clean=line.replace(/^#+\s*/,"").replace(/[>*_]/g,"").trim();if(clean.length<25)continue;const score=terms.reduce((n,w)=>n+(clean.toLocaleLowerCase("fr").includes(w)?1:0),0);if(score)matches.push({clean,score,title:c.title})}}matches.sort((a,b)=>b.score-a.score);$("toolAiAnswer").textContent=matches.length?matches.slice(0,5).map(x=>"• "+x.clean+" ( "+x.title+" )").join("\n\n"):"Je n'ai pas trouvé de passage correspondant. Essaie d'autres mots ou sélectionne un autre chapitre."}
 
 
-const COUTURE_AI_ENDPOINT = "";
+const COUTURE_AI_ENDPOINT = "https://couture-ai.louna-lecaplain44.workers.dev";
 let coutureAiHistory = [];
 function coutureAiClear(){
   coutureAiHistory=[];
