@@ -123,7 +123,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:.8rem}
 <header><div class="wrap"><b>✂ Révise <span style="color:#eee">& Coud</span></b><span class="pill" style="float:right">Seconde Bac Pro MCC</span><h1>Apprends à ton rythme.</h1><p class="muted">Range tes cours par matière, transforme-les en quiz et révise jusqu’à maîtriser chaque notion.</p></div></header>
 <main class="wrap">
 
-<section id="home"><div class="pill">TON ESPACE DE RÉVISION</div><h2>Mon tableau de bord</h2><div class="stats"><div class="stat"><b id="statChapters">0</b><span class="small">Chapitres</span></div><div class="stat"><b id="statReady">0</b><span class="small">À réviser</span></div><div class="stat"><b id="statDone">0</b><span class="small">Maîtrisés</span></div></div><div class="card"><h3>Retrouver un cours</h3><input id="chapterSearch" type="search" placeholder="Rechercher un chapitre ou une matière..." oninput="renderChapters()"><div id="allChapters"></div></div><h2>Mes matières</h2><p class="muted">Choisis une matière pour ajouter un chapitre ou réviser.</p><div id="subjects" class="grid"></div></section>
+<section id="home"><div class="pill">TON ESPACE DE RÉVISION</div><h2>Mon tableau de bord</h2><div class="stats"><div class="stat"><b id="statChapters">0</b><span class="small">Chapitres</span></div><div class="stat"><b id="statReady">0</b><span class="small">À réviser</span></div><div class="stat"><b id="statDone">0</b><span class="small">Maîtrisés</span></div></div><div class="card"><h3>Retrouver un cours</h3><input id="chapterSearch" type="search" placeholder="Rechercher un chapitre ou une matière..." oninput="renderChapters()"><p id="sharedLoadStatus" class="muted" role="status">Chargement des cours…</p><div id="allChapters"></div></div><h2>Mes matières</h2><p class="muted">Choisis une matière pour ajouter un chapitre ou réviser.</p><div id="subjects" class="grid"></div></section>
 <section id="subjectPage" class="hidden"><button class="secondary" onclick="home()">← Matières</button><div class="card"><div class="pill" id="subjectPill"></div><h2 id="subjectName"></h2><label>Nom du chapitre</label><input id="chapterName" placeholder="Ex. : Les matières textiles"><label>Colle ton cours</label><textarea id="courseText" placeholder="Colle ici le texte de ton cours..."></textarea><label>Importer un fichier .txt ou .md</label><input id="courseFile" type="file" accept=".txt,.md,text/plain"><button onclick="saveChapter()">Enregistrer le chapitre</button><button class="secondary" onclick="prepareQuiz()">Préparer un quiz avec ChatGPT</button><p class="muted">Les nouveaux chapitres restent privés sur cet appareil. Les chapitres publiés dans la bibliothèque commune sont visibles par tous les visiteurs.</p></div><div class="card"><h3>Mes chapitres</h3><div id="chapterList"></div></div></section>
 <section id="promptPage" class="hidden"><button class="secondary" onclick="backSubject()">← Retour</button><div class="card"><h2 id="promptHeading">Créer les trois modes de révision</h2><p>Le site prépare une seule demande qui crée les trois modes à partir de tout ton cours. Pour générer les questions, copie les instructions dans ChatGPT, puis colle sa réponse ici. Cette étape reste nécessaire car le site n’a pas de connexion IA intégrée.</p><textarea id="promptText" readonly></textarea><button onclick="copyPrompt()">Copier les instructions</button><label>Colle ici le résultat complet (JSON)</label><textarea id="jsonInput" placeholder='{"questions":[{"question":"...","choices":["...","..."],"answer":0,"explanation":"..."}]}'></textarea><button id="importAction" onclick="importQuiz()">Importer les trois modes</button></div></section>
 <section id="chapterPage" class="hidden"><button class="secondary" onclick="home()">← Accueil</button><div class="card" id="chapterDetails"></div></section>
@@ -289,16 +289,24 @@ function finishFreeMode(){$("bar").style.width="100%";let grade=Math.round(freeS
 function question(){if(qi>=quiz.length)return finish();let q=quiz[qi];$("quizCount").textContent='Question '+(qi+1)+'/'+quiz.length+' · Score '+score;$("bar").style.width=(qi/quiz.length*100)+'%';$("quizArea").innerHTML='<div style="font-size:1.15rem;font-weight:750;margin:16px 0">'+esc(q.question)+'</div><div class="answers">'+q.choices.map((a,i)=>'<button class="answer" onclick="answer('+i+')">'+String.fromCharCode(65+i)+'. '+esc(a)+'</button>').join("")+'</div><div id="feedback"></div>'}
 function answer(i){let q=quiz[qi],bs=[...document.querySelectorAll(".answer")],ok=i===q.answer;bs.forEach(b=>b.disabled=true);if(ok){score++;bs[i].classList.add("correct")}else{bs[i].classList.add("wrong");bs[q.answer].classList.add("correct");missed.push(q)}$("feedback").innerHTML='<div class="card"><b>'+(ok?'Bonne réponse !':'Pas tout à fait.')+'</b><p>'+esc(q.explanation||('Bonne réponse : '+q.choices[q.answer]))+'</p><button onclick="qi++;question()">Continuer →</button></div>';$("quizCount").textContent='Question '+(qi+1)+'/'+quiz.length+' · Score '+score}
 function finish(){$("bar").style.width="100%";let pct=Math.round(score/quiz.length*100),grade=Math.round(score/quiz.length*200)/10;$("quizCount").textContent="Terminé";$("quizArea").innerHTML='<div style="text-align:center;padding:18px"><div style="font-size:3rem">'+(pct===100?'🏆':pct>=70?'🌟':'📚')+'</div><h2>Quiz terminé !</h2><div style="font-size:2.5rem;font-weight:850">'+grade.toLocaleString("fr-FR")+'/20</div><p class="muted">'+score+'/'+quiz.length+' bonnes réponses · '+pct+'%</p><p>'+(grade>=10?"Tu as atteint la moyenne !":"Continue à réviser, tu peux progresser.")+'</p>'+(missed.length?'<p>'+missed.length+' question(s) à revoir.</p><button onclick="startQuiz(\''+currentId+'\',true)">Rejouer les erreurs</button>':'<p>Tu as réussi toutes les questions !</p>')+'<button class="secondary" onclick="startQuiz(\''+currentId+'\')">Recommencer</button><button class="secondary" onclick="openChapter(\''+currentId+'\')">Retour au chapitre</button></div>'}
-fetch('./shared-chapters.json').then(r=>r.ok?r.json():null).then(shared=>{
- if(shared&&Array.isArray(shared.chapters)){
+// Charge la bibliothèque partagée sans réutiliser une ancienne copie en cache.
+const sharedStatus=$("sharedLoadStatus");
+fetch('./shared-chapters.json?v='+Date.now(),{cache:"no-store"})
+ .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()})
+ .then(shared=>{
+  if(!shared||!Array.isArray(shared.chapters))throw new Error("Format de bibliothèque invalide");
   shared.chapters.forEach(pub=>{
    const local=data.chapters.find(c=>c.id===pub.id);
-   if(local){local.subject=pub.subject;local.title=pub.title;local.content=pub.content;local.shared=true;local.quiz=local.quiz&&local.quiz.length?local.quiz:(pub.quiz||[]);local.freeQuestions=local.freeQuestions&&local.freeQuestions.length?local.freeQuestions:(pub.freeQuestions||[]);local.flashcards=local.flashcards&&local.flashcards.length?local.flashcards:(pub.flashcards||[])}
+   if(local){local.subject=pub.subject;local.title=pub.title;local.content=pub.content;local.shared=true;local.quiz=pub.quiz||local.quiz||[];local.freeQuestions=pub.freeQuestions||local.freeQuestions||[];local.flashcards=pub.flashcards||local.flashcards||[]}
    else data.chapters.unshift({...pub,shared:true});
   });
   save();render();
- }
-}).catch(()=>{render()});
+  if(sharedStatus)sharedStatus.textContent=shared.chapters.length+" cours partagés chargés.";
+ })
+ .catch(error=>{
+  render();
+  if(sharedStatus)sharedStatus.textContent="Impossible de charger la bibliothèque partagée. Vérifie ta connexion puis actualise la page. ("+error.message+")";
+ });
 render();
 
 const RC_THEME_KEY="rcThemesV1",RC_ACTIVE_KEY="rcActiveThemeV1";
