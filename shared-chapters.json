@@ -1564,6 +1564,556 @@
         }
       ],
       "shared": true
+    },
+    {
+      "id": "maths-s1-statistiques-partie1-2026",
+      "subject": "Maths",
+      "title": "S1 — Statistiques et probabilités : représentations graphiques (Partie 1)",
+      "shared": true,
+      "content": "# Mathématiques — Statistiques et probabilités\n## S1 — Représentations graphiques d'une série statistique, partie 1\n\nCette fiche reprend les deux activités décrites : **Utilisation de l'eau** et **Limitation de vitesse**, ainsi que les notions nécessaires pour lire les graphiques. Les valeurs sont reprises de tes documents et de tes réponses manuscrites.\n\n## 1. Les types de caractères statistiques\n\n- **Caractère qualitatif :** décrit une qualité ou une catégorie. On ne mesure pas une quantité (ex. : type d'usage de l'eau).\n- **Caractère quantitatif discret :** correspond à un nombre que l'on dénombre, souvent un nombre entier (ex. : nombre de verres bus par jour).\n- **Caractère quantitatif continu :** correspond à une mesure pouvant prendre toutes les valeurs d'un intervalle (ex. : prix au m³, vitesse).\n\n## 2. Les classes et les centres de classe\n\nUne série peut être regroupée en **classes**, c'est-à-dire en intervalles de valeurs. Exemple : [90 ; 100[ signifie que 90 est inclus et que 100 est exclu.\n\nLe **centre d'une classe** est le milieu de l'intervalle :\n\ncentre = (borne inférieure + borne supérieure) ÷ 2.\n\nPour les classes de prix de l'eau indiquées dans le document 1, les centres manuscrits sont : **2,5 ; 3,5 ; 4,5 ; 5,5**.\n\n## 3. L'histogramme\n\nOn utilise un histogramme pour représenter un caractère quantitatif continu regroupé en classes.\n\n- Les rectangles sont accolés.\n- Chaque rectangle représente une classe.\n- Dans le cas présenté dans le cours, l'aire des rectangles est proportionnelle à l'effectif de la classe.\n- Les classes et leurs amplitudes doivent être prises en compte : la hauteur seule ne représente pas toujours l'effectif si les amplitudes sont différentes.\n\n## 4. Le diagramme en secteurs (diagramme circulaire)\n\nIl représente une répartition en parts d'un total. Le cercle entier correspond à **360°**.\n\nFormule pour calculer l'angle d'une catégorie :\n\nangle = (effectif de la catégorie ÷ effectif total) × 360.\n\nOn peut aussi utiliser les volumes ou les fréquences à la place des effectifs, si toutes les données portent sur le même total. L'aire du secteur est proportionnelle à la quantité représentée.\n\nDans l'activité « Utilisation de l'eau », les angles manuscrits sont : **36° ; 140° ; 25° ; 115° ; 43°**, pour un total annoncé de 360°. La somme des valeurs arrondies est 359° : le degré manquant vient vraisemblablement des arrondis.\n\nLes catégories indiquées sont : bains/douches, vaisselle, divers, linge/sanitaire et boisson.\n\n## 5. Lire une évolution dans le temps\n\nUn diagramme à lignes brisées permet de suivre une évolution au cours du temps. Dans le document sur la consommation d'eau du robinet entre 2003 et 2009, ta réponse indique que la consommation augmente au cours du temps.\n\n## 6. Activité « Limitation de vitesse »\n\nLa série porte sur **140 véhicules**. Les vitesses sont regroupées en classes : le caractère étudié est donc **quantitatif continu**.\n\n| Effectif | 25 | 60 | 40 | 10 | 5 | Total 140 |\n|---|---:|---:|---:|---:|---:|---:|\n| Fréquence (%) | 17,9 | 42,9 | 28,6 | 7,1 | 3,6 | 100 |\n\nFormule :\n\nfréquence (%) = (effectif ÷ effectif total) × 100.\n\nExemples de lecture :\n- Véhicules au-dessus de 110 km/h : 28,6 + 7,1 + 3,6 = **39,3 %**.\n- Véhicules à plus de 120 km/h : 7,1 + 3,6 = **10,7 %**.\n\n## 7. À retenir\n\n- Qualitatif = catégorie / qualité.\n- Quantitatif discret = nombre dénombré.\n- Quantitatif continu = mesure.\n- Histogramme = caractère quantitatif continu en classes.\n- Diagramme circulaire = répartition d'un total sur 360°.\n- Fréquence (%) = effectif ÷ total × 100.\n- Centre de classe = moyenne des deux bornes.\n\n**Attention :** les documents décrits mentionnent aussi l'activité « Journée porte ouverte », mais son énoncé et ses données n'ont pas été retranscrits. Elle n'est donc pas inventée dans cette fiche.",
+      "quiz": [
+        {
+          "question": "Quel type de caractère décrit une catégorie, comme l'usage de l'eau ?",
+          "choices": [
+            "Quantitatif discret",
+            "Qualitatif",
+            "Quantitatif continu"
+          ],
+          "answer": 1,
+          "explanation": "Un caractère qualitatif décrit une catégorie ou une qualité."
+        },
+        {
+          "question": "Le nombre de verres d'eau bus par jour est un caractère…",
+          "choices": [
+            "Qualitatif",
+            "Quantitatif continu",
+            "Quantitatif discret"
+          ],
+          "answer": 2,
+          "explanation": "On dénombre un nombre de verres : c'est quantitatif discret."
+        },
+        {
+          "question": "La vitesse d'un véhicule est un caractère…",
+          "choices": [
+            "Quantitatif continu",
+            "Qualitatif",
+            "Quantitatif discret"
+          ],
+          "answer": 0,
+          "explanation": "La vitesse est une mesure pouvant prendre des valeurs dans un intervalle."
+        },
+        {
+          "question": "Quel graphique convient à des valeurs quantitatives continues regroupées en classes ?",
+          "choices": [
+            "Diagramme en secteurs",
+            "Histogramme",
+            "Diagramme en bâtons"
+          ],
+          "answer": 1,
+          "explanation": "L'histogramme représente des classes d'un caractère quantitatif continu."
+        },
+        {
+          "question": "Dans un histogramme, les rectangles sont généralement…",
+          "choices": [
+            "Séparés",
+            "Accolés",
+            "En forme de cercle"
+          ],
+          "answer": 1,
+          "explanation": "Les rectangles d'un histogramme sont accolés."
+        },
+        {
+          "question": "À quoi est proportionnelle l'aire d'un rectangle dans l'histogramme étudié ?",
+          "choices": [
+            "À l'effectif de la classe",
+            "Au nom de la classe",
+            "À la couleur"
+          ],
+          "answer": 0,
+          "explanation": "L'aire représente l'effectif de la classe."
+        },
+        {
+          "question": "Combien de degrés représente un cercle complet ?",
+          "choices": [
+            "100°",
+            "180°",
+            "360°"
+          ],
+          "answer": 2,
+          "explanation": "Un cercle complet mesure 360°."
+        },
+        {
+          "question": "Quelle formule permet de calculer l'angle d'un secteur ?",
+          "choices": [
+            "Total ÷ effectif × 360",
+            "Effectif ÷ total × 360",
+            "Effectif × total"
+          ],
+          "answer": 1,
+          "explanation": "On divise l'effectif par le total puis on multiplie par 360."
+        },
+        {
+          "question": "Quel est le centre de la classe [2 ; 3[ ?",
+          "choices": [
+            "2",
+            "2,5",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "(2 + 3) ÷ 2 = 2,5."
+        },
+        {
+          "question": "Combien de véhicules ont été étudiés dans l'activité de limitation de vitesse ?",
+          "choices": [
+            "95",
+            "131",
+            "140"
+          ],
+          "answer": 2,
+          "explanation": "Le total du tableau est de 140 véhicules."
+        },
+        {
+          "question": "Quelle est la fréquence de la classe ayant 60 véhicules, arrondie à un chiffre après la virgule ?",
+          "choices": [
+            "17,9 %",
+            "42,9 %",
+            "60 %"
+          ],
+          "answer": 1,
+          "explanation": "60 ÷ 140 × 100 ≈ 42,9 %."
+        },
+        {
+          "question": "Quel pourcentage des véhicules roulent à plus de 120 km/h selon le tableau ?",
+          "choices": [
+            "10,7 %",
+            "28,6 %",
+            "39,3 %"
+          ],
+          "answer": 0,
+          "explanation": "On additionne 7,1 % et 3,6 %, soit 10,7 %."
+        }
+      ],
+      "freeQuestions": [
+        {
+          "question": "Explique la différence entre un caractère qualitatif et un caractère quantitatif.",
+          "answer": "Un caractère qualitatif décrit une catégorie ou une qualité. Un caractère quantitatif correspond à une valeur numérique que l'on mesure ou dénombre.",
+          "acceptedAnswers": [
+            "Qualitatif = catégorie ; quantitatif = nombre ou mesure."
+          ],
+          "keywords": [
+            "qualitatif",
+            "catégorie",
+            "quantitatif",
+            "numérique"
+          ]
+        },
+        {
+          "question": "Quelle différence existe-t-il entre quantitatif discret et quantitatif continu ?",
+          "answer": "Le discret correspond à un nombre que l'on dénombre. Le continu correspond à une mesure pouvant prendre toutes les valeurs d'un intervalle.",
+          "acceptedAnswers": [
+            "Discret : on compte ; continu : on mesure."
+          ],
+          "keywords": [
+            "discret",
+            "dénombre",
+            "continu",
+            "mesure"
+          ]
+        },
+        {
+          "question": "Comment calcule-t-on le centre d'une classe ?",
+          "answer": "On additionne les deux bornes de la classe puis on divise le résultat par deux.",
+          "acceptedAnswers": [
+            "(borne inférieure + borne supérieure) ÷ 2."
+          ],
+          "keywords": [
+            "bornes",
+            "additionne",
+            "divise",
+            "deux"
+          ]
+        },
+        {
+          "question": "Explique comment calculer l'angle d'un secteur circulaire.",
+          "answer": "On divise l'effectif de la catégorie par l'effectif total, puis on multiplie par 360 degrés.",
+          "acceptedAnswers": [
+            "Effectif de la catégorie ÷ effectif total × 360."
+          ],
+          "keywords": [
+            "effectif",
+            "total",
+            "360"
+          ]
+        },
+        {
+          "question": "Pourquoi utilise-t-on un histogramme pour les vitesses regroupées en classes ?",
+          "answer": "Parce que la vitesse est un caractère quantitatif continu et que les valeurs sont regroupées en intervalles.",
+          "acceptedAnswers": [
+            "La vitesse est continue et regroupée en classes."
+          ],
+          "keywords": [
+            "vitesse",
+            "quantitatif continu",
+            "classes",
+            "intervalles"
+          ]
+        },
+        {
+          "question": "Calcule la fréquence de 25 véhicules sur un total de 140.",
+          "answer": "25 ÷ 140 × 100 ≈ 17,9 %.",
+          "acceptedAnswers": [
+            "Environ 17,9 %."
+          ],
+          "keywords": [
+            "25",
+            "140",
+            "17,9"
+          ]
+        },
+        {
+          "question": "Quelle part des 140 véhicules dépasse 110 km/h d'après les fréquences du tableau ?",
+          "answer": "28,6 + 7,1 + 3,6 = 39,3 %.",
+          "acceptedAnswers": [
+            "39,3 %."
+          ],
+          "keywords": [
+            "28,6",
+            "7,1",
+            "3,6",
+            "39,3"
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Qu'est-ce qu'un caractère qualitatif ?",
+          "back": "Une catégorie ou une qualité, pas une mesure numérique."
+        },
+        {
+          "front": "Qu'est-ce qu'un caractère quantitatif discret ?",
+          "back": "Un nombre que l'on dénombre, par exemple un nombre de verres."
+        },
+        {
+          "front": "Qu'est-ce qu'un caractère quantitatif continu ?",
+          "back": "Une mesure pouvant prendre toutes les valeurs d'un intervalle, comme une vitesse."
+        },
+        {
+          "front": "Quel graphique représente des données continues regroupées en classes ?",
+          "back": "Un histogramme."
+        },
+        {
+          "front": "Comment sont placés les rectangles d'un histogramme ?",
+          "back": "Ils sont accolés."
+        },
+        {
+          "front": "Que représente l'aire d'un rectangle dans l'histogramme étudié ?",
+          "back": "Elle est proportionnelle à l'effectif de la classe."
+        },
+        {
+          "front": "Combien de degrés dans un cercle complet ?",
+          "back": "360°."
+        },
+        {
+          "front": "Formule de l'angle d'un secteur ?",
+          "back": "Effectif de la catégorie ÷ effectif total × 360."
+        },
+        {
+          "front": "Formule de la fréquence en pourcentage ?",
+          "back": "Effectif ÷ effectif total × 100."
+        },
+        {
+          "front": "Formule du centre d'une classe ?",
+          "back": "(Borne inférieure + borne supérieure) ÷ 2."
+        },
+        {
+          "front": "Quel est le centre de la classe [2 ; 3[ ?",
+          "back": "2,5."
+        },
+        {
+          "front": "Combien de véhicules ont été étudiés dans l'activité 2 ?",
+          "back": "140 véhicules."
+        }
+      ]
+    },
+    {
+      "id": "maths-s1-statistiques-partie2-2026",
+      "subject": "Maths",
+      "title": "S1 — Statistiques et probabilités : représentations graphiques (Partie 2)",
+      "shared": true,
+      "content": "# Mathématiques — Statistiques et probabilités\n## S1 — Représentation graphique d'une série statistique, partie 2\n\nCette fiche reprend la fiche « Je retiens » et les exercices décrits : accidents en cyclomoteur, sports pratiqués, retraits au DAB et temps passé sur les réseaux sociaux.\n\n## 1. Choisir le bon diagramme\n\nLe graphique dépend de la nature des données et de ce que l'on veut montrer.\n\n| Type de données / objectif | Diagramme adapté |\n|---|---|\n| Comparer des catégories ou des valeurs isolées | Diagramme en bâtons |\n| Comparer des effectifs par catégories | Diagramme en colonnes |\n| Montrer la part de chaque catégorie dans un total | Diagramme en secteurs (circulaire) |\n| Montrer une évolution dans le temps | Diagramme à lignes brisées |\n| Représenter une variable continue regroupée en classes | Histogramme |\n\n## 2. Diagramme en bâtons\n\n- Il sert à comparer des valeurs ou des catégories.\n- Chaque bâton représente une valeur ou une catégorie.\n- La hauteur du bâton est liée à l'effectif ou à la fréquence.\n\n## 3. Diagramme en colonnes\n\nIl permet de comparer des effectifs entre plusieurs catégories. Les colonnes sont séparées.\n\n## 4. Diagramme en secteurs\n\nLe disque complet représente 100 % ou 360°.\n\nFormule de l'angle :\n\nangle = fréquence × 360 ÷ 100\n\nou, de façon équivalente :\n\nangle = (effectif ÷ effectif total) × 360.\n\nExemple : si une catégorie représente 20 % du total, son angle vaut 20 × 360 ÷ 100 = **72°**.\n\n## 5. Diagramme à lignes brisées\n\nIl sert à représenter une évolution dans le temps. On place les points correspondant aux valeurs, puis on les relie dans l'ordre chronologique.\n\nExemple du cours : évolution de la masse entre 12 et 18 ans.\n\n## 6. Exercices : accidents en cyclomoteur\n\nLe document porte sur **248 victimes**. Pour obtenir un tiers du total :\n\n248 ÷ 3 ≈ **83 victimes**.\n\nLa tranche d'âge relevée dans ta réponse est « entre 15 et 24 ans ». Le tableau de fréquences et d'effectifs est complété sur le document.\n\n## 7. Exercices : sports pratiqués par 312 élèves\n\n- Effectif total : **312 élèves**.\n- Le sport pratiqué est un caractère **qualitatif**.\n- Les angles inscrits dans le tableau sont : **61° ; 72° ; 8° ; 39° ; 31° ; 149°**, soit 360° au total.\n- Le graphique adapté est un **diagramme circulaire**.\n\nPour vérifier un angle, on utilise : effectif de la catégorie ÷ 312 × 360.\n\n## 8. Exercices : retraits au distributeur automatique de billets (DAB)\n\nLe caractère étudié est **le montant des retraits**. Il est indiqué comme **quantitatif discret** dans ta réponse.\n\n## 9. Exercices : temps passé sur les réseaux sociaux\n\n- Le graphique adapté est un **histogramme**.\n- Le temps est un caractère **quantitatif continu**.\n- Amplitude de la classe indiquée : 1 − 0 = **1 heure**.\n- Effectif total : **41 élèves**.\n- **25 élèves** passent plus de 2 heures sur les réseaux sociaux.\n- Pour les élèves qui y passent moins de 3 heures : 31 ÷ 41 × 100 ≈ **75,61 %**, soit environ **76 %**.\n\n## 10. À retenir\n\n- Bâtons / colonnes : comparer.\n- Secteurs : montrer une répartition dans un total.\n- Lignes brisées : montrer une évolution dans le temps.\n- Histogramme : représenter une variable quantitative continue regroupée en classes.\n- Un cercle entier = 360° = 100 %.\n- Angle d'un secteur = fréquence (%) × 3,6.\n- Fréquence (%) = effectif ÷ total × 100.\n\n**Limite de la fiche :** les valeurs détaillées de certains tableaux et les graphiques dessinés ne sont pas tous retranscrits dans le texte reçu. Les données non fournies ne sont pas inventées.",
+      "quiz": [
+        {
+          "question": "Quel diagramme sert à montrer une évolution dans le temps ?",
+          "choices": [
+            "Diagramme à lignes brisées",
+            "Diagramme circulaire",
+            "Histogramme"
+          ],
+          "answer": 0,
+          "explanation": "Les lignes brisées relient les valeurs dans l'ordre chronologique."
+        },
+        {
+          "question": "Quel diagramme représente une répartition dans un total ?",
+          "choices": [
+            "Histogramme",
+            "Diagramme en secteurs",
+            "Diagramme à lignes brisées"
+          ],
+          "answer": 1,
+          "explanation": "Le diagramme en secteurs montre les parts d'un total."
+        },
+        {
+          "question": "Quel diagramme convient à une variable continue regroupée en classes ?",
+          "choices": [
+            "Diagramme en bâtons",
+            "Diagramme en secteurs",
+            "Histogramme"
+          ],
+          "answer": 2,
+          "explanation": "L'histogramme représente une variable continue regroupée en classes."
+        },
+        {
+          "question": "Quel diagramme permet de comparer des catégories avec des colonnes séparées ?",
+          "choices": [
+            "Diagramme en colonnes",
+            "Diagramme à lignes brisées",
+            "Diagramme circulaire"
+          ],
+          "answer": 0,
+          "explanation": "Les colonnes séparées permettent de comparer les catégories."
+        },
+        {
+          "question": "Un cercle entier correspond à…",
+          "choices": [
+            "100°",
+            "180°",
+            "360°"
+          ],
+          "answer": 2,
+          "explanation": "Le cercle complet représente 360 degrés."
+        },
+        {
+          "question": "Une catégorie représente 20 % du total. Quel est son angle ?",
+          "choices": [
+            "20°",
+            "72°",
+            "120°"
+          ],
+          "answer": 1,
+          "explanation": "20 × 360 ÷ 100 = 72°."
+        },
+        {
+          "question": "Quel est le caractère étudié dans l'exercice des sports pratiqués ?",
+          "choices": [
+            "Le temps",
+            "Le sport pratiqué",
+            "La taille"
+          ],
+          "answer": 1,
+          "explanation": "Le sport pratiqué est une catégorie : c'est qualitatif."
+        },
+        {
+          "question": "Quel est l'effectif total de l'exercice sur les sports ?",
+          "choices": [
+            "248",
+            "312",
+            "360"
+          ],
+          "answer": 1,
+          "explanation": "Le document porte sur 312 élèves."
+        },
+        {
+          "question": "Combien de victimes compte l'exercice sur les accidents en cyclomoteur ?",
+          "choices": [
+            "140",
+            "248",
+            "312"
+          ],
+          "answer": 1,
+          "explanation": "Le total indiqué est de 248 victimes."
+        },
+        {
+          "question": "Combien vaut environ un tiers de 248 ?",
+          "choices": [
+            "31",
+            "83",
+            "124"
+          ],
+          "answer": 1,
+          "explanation": "248 ÷ 3 ≈ 82,7, donc environ 83."
+        },
+        {
+          "question": "Quel est l'effectif total de l'exercice sur les réseaux sociaux ?",
+          "choices": [
+            "41",
+            "31",
+            "25"
+          ],
+          "answer": 0,
+          "explanation": "Le total est de 41 élèves."
+        },
+        {
+          "question": "Quelle proportion des élèves passe moins de 3 heures sur les réseaux sociaux ?",
+          "choices": [
+            "Environ 26 %",
+            "Environ 76 %",
+            "Environ 100 %"
+          ],
+          "answer": 1,
+          "explanation": "31 ÷ 41 × 100 ≈ 75,61 %, soit environ 76 %."
+        }
+      ],
+      "freeQuestions": [
+        {
+          "question": "Comment choisir un diagramme adapté à une série statistique ?",
+          "answer": "On regarde la nature des données et l'objectif : comparer, représenter une répartition, suivre une évolution ou représenter des classes continues.",
+          "acceptedAnswers": [
+            "On choisit selon les données et l'objectif du graphique."
+          ],
+          "keywords": [
+            "nature",
+            "données",
+            "comparer",
+            "répartition",
+            "évolution",
+            "classes"
+          ]
+        },
+        {
+          "question": "À quoi sert un diagramme en secteurs ?",
+          "answer": "Il montre comment un total se répartit entre plusieurs catégories. Le disque complet représente 360° ou 100 %.",
+          "acceptedAnswers": [
+            "Il représente les parts d'un total."
+          ],
+          "keywords": [
+            "parts",
+            "total",
+            "360",
+            "100"
+          ]
+        },
+        {
+          "question": "Comment calculer l'angle d'une catégorie qui représente 20 % ?",
+          "answer": "20 × 360 ÷ 100 = 72°.",
+          "acceptedAnswers": [
+            "72 degrés."
+          ],
+          "keywords": [
+            "20",
+            "360",
+            "100",
+            "72"
+          ]
+        },
+        {
+          "question": "Quel graphique choisir pour montrer l'évolution d'une valeur entre 12 et 18 ans ?",
+          "answer": "Un diagramme à lignes brisées, car il permet de suivre une évolution dans le temps.",
+          "acceptedAnswers": [
+            "Un diagramme à lignes brisées."
+          ],
+          "keywords": [
+            "lignes brisées",
+            "évolution",
+            "temps"
+          ]
+        },
+        {
+          "question": "Pourquoi le sport pratiqué est-il un caractère qualitatif ?",
+          "answer": "Parce qu'il décrit une catégorie de sport et non une quantité mesurée.",
+          "acceptedAnswers": [
+            "Il décrit une catégorie et non une quantité."
+          ],
+          "keywords": [
+            "catégorie",
+            "sport",
+            "qualitatif"
+          ]
+        },
+        {
+          "question": "Calcule le pourcentage correspondant à 31 élèves sur 41.",
+          "answer": "31 ÷ 41 × 100 ≈ 75,61 %, soit environ 76 %.",
+          "acceptedAnswers": [
+            "Environ 75,6 %, soit 76 %."
+          ],
+          "keywords": [
+            "31",
+            "41",
+            "75,61",
+            "76"
+          ]
+        },
+        {
+          "question": "Combien représente environ un tiers de 248 victimes ?",
+          "answer": "248 ÷ 3 ≈ 82,7, donc environ 83 victimes.",
+          "acceptedAnswers": [
+            "Environ 83 victimes."
+          ],
+          "keywords": [
+            "248",
+            "3",
+            "82",
+            "83"
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Quel diagramme sert à suivre une évolution dans le temps ?",
+          "back": "Le diagramme à lignes brisées."
+        },
+        {
+          "front": "Quel diagramme montre les parts d'un total ?",
+          "back": "Le diagramme en secteurs ou circulaire."
+        },
+        {
+          "front": "Quel diagramme représente des données continues regroupées en classes ?",
+          "back": "L'histogramme."
+        },
+        {
+          "front": "Quel diagramme compare des catégories avec des colonnes séparées ?",
+          "back": "Le diagramme en colonnes."
+        },
+        {
+          "front": "Combien vaut un cercle entier ?",
+          "back": "360°, soit 100 %."
+        },
+        {
+          "front": "Formule de l'angle à partir d'une fréquence en pourcentage ?",
+          "back": "Fréquence (%) × 360 ÷ 100."
+        },
+        {
+          "front": "Combien d'élèves sont étudiés dans l'exercice sur les sports ?",
+          "back": "312 élèves."
+        },
+        {
+          "front": "Quel est le caractère de l'exercice sur les sports ?",
+          "back": "Le sport pratiqué : caractère qualitatif."
+        },
+        {
+          "front": "Combien de victimes sont étudiées dans l'exercice cyclomoteur ?",
+          "back": "248 victimes."
+        },
+        {
+          "front": "Combien vaut environ un tiers de 248 ?",
+          "back": "Environ 83."
+        },
+        {
+          "front": "Quel est le caractère étudié dans l'exercice du DAB ?",
+          "back": "Le montant des retraits, indiqué comme quantitatif discret."
+        },
+        {
+          "front": "Quel est l'effectif total de l'exercice sur les réseaux sociaux ?",
+          "back": "41 élèves."
+        },
+        {
+          "front": "Combien d'élèves passent plus de 2 heures sur les réseaux sociaux ?",
+          "back": "25 élèves."
+        },
+        {
+          "front": "Quelle fréquence correspond à 31 élèves sur 41 ?",
+          "back": "Environ 75,61 %, soit 76 %."
+        }
+      ]
     }
   ]
 }
