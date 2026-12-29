@@ -196,7 +196,7 @@ function openChapter(id){
  <div class="card"><b>① Quiz QCM</b><p class="muted">Questions à choix multiples, avec une seule bonne réponse. Ensemble indépendant.</p>${c.quiz&&c.quiz.length?'<button onclick="startQuiz('+arg+')">Jouer au QCM ('+c.quiz.length+')</button>':'<p class="muted">Aucun QCM créé.</p>'}</div>
  <div class="card"><b>② Questions libres</b><p class="muted">Réponds avec tes propres mots. Questions distinctes du QCM.</p>${fq.length?'<button onclick="startFreeMode('+arg+')">Jouer aux questions libres ('+fq.length+')</button>':'<p class="muted">Aucune question libre créée.</p>'}</div>
  <div class="card"><b>③ Cartes mémoire</b><p class="muted">Essaie de retrouver la réponse avant de retourner la carte.</p>${fc.length?'<button onclick="startFlashcards('+arg+')">Réviser avec les cartes ('+fc.length+')</button>':'<p class="muted">Aucune carte mémoire créée.</p>'}</div>
- <div class="card"><b>🎮 Jeux de révision</b><p class="muted">Des mini-jeux créés à partir des questions et cartes de ce cours. Progresse étape par étape et gagne des étoiles.</p>
+ <div class="card"><b>🎮 Jeux de révision</b><p class="muted">Quatre expériences différentes : exploration, portes à choisir, associations à relier et défi avec des vies et des combos.</p>
  ${(c.quiz||[]).length?'<button onclick="startMiniGame('+arg+',\'parcours\')">🗺️ Parcours des connaissances</button><button class="secondary" onclick="startMiniGame('+arg+',\'portes\')">🚪 Portes mystères</button><button class="secondary" onclick="startMiniGame('+arg+',\'defi\')">⭐ Défi des 10 questions</button>':'<p class="muted">Ajoute des QCM pour débloquer ces jeux.</p>'}
  ${fc.length>=4?'<button class="secondary" onclick="startMiniGame('+arg+',\'associations\')">🔗 Jeu d’associations</button>':''}
  <p class="muted">${miniGameSummary(id)}</p></div>
@@ -248,59 +248,85 @@ function miniGameSummary(id){
 }
 function startMiniGame(id,mode){
  const c=find(id);if(!c)return;
- let questions=[];
  if(mode==="associations"){
   const cards=(c.flashcards||[]).filter(x=>x.front&&x.back);
   if(cards.length<4)return alert("Il faut au moins 4 cartes mémoire pour ce jeu.");
-  questions=cards.map((f,i)=>{
-   const pool=[...new Set(cards.filter((x,j)=>j!==i).map(x=>x.back))];
-   const choices=[f.back,...pool.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-   return {question:"Quelle définition correspond à : "+f.front+" ?",choices,answer:choices.indexOf(f.back),explanation:f.back};
-  });
+  const pairs=cards.slice().sort(()=>Math.random()-.5).slice(0,Math.min(6,cards.length));
+  miniGameState={id,mode,pairs,terms:pairs.map((x,i)=>({text:x.front,pair:i})).sort(()=>Math.random()-.5),definitions:pairs.map((x,i)=>({text:x.back,pair:i})).sort(()=>Math.random()-.5),matched:[],selectedTerm:null,selectedDefinition:null,score:0,attempts:0,locked:false};
  }else{
-  questions=(c.quiz||[]).slice().sort(()=>Math.random()-.5);
+  let questions=(c.quiz||[]).slice().sort(()=>Math.random()-.5);
   if(mode==="defi")questions=questions.slice(0,Math.min(10,questions.length));
+  if(!questions.length)return alert("Ce cours n’a pas encore de questions pour ce jeu.");
+  miniGameState={id,mode,questions,index:0,score:0,locked:false,lives:3,streak:0,bestStreak:0};
  }
- if(!questions.length)return alert("Ce cours n’a pas encore assez de questions pour ce jeu.");
- miniGameState={id,mode,questions,index:0,score:0,locked:false};
  currentId=id;
- const names={parcours:"Parcours des connaissances",portes:"Portes mystères",associations:"Jeu d’associations",defi:"Défi des 10 questions"};
+ const names={parcours:"Parcours des connaissances",portes:"Portes mystères",associations:"Jeu d’associations",defi:"Défi des 10"};
  $("quizTitle").textContent=c.subject+" · "+names[mode];
- show("quizPage");miniGameQuestion();
+ show("quizPage");
+ if(mode==="associations")renderAssociationGame();else miniGameQuestion();
 }
 function miniGameQuestion(){
  const g=miniGameState;if(!g)return;
- if(g.index>=g.questions.length)return finishMiniGame();
+ if(g.index>=g.questions.length|| (g.mode==="defi"&&g.lives<=0))return finishMiniGame();
  const q=g.questions[g.index],total=g.questions.length;
- const prefix={parcours:"Étape",portes:"Porte",associations:"Association",defi:"Défi"}[g.mode];
- $("quizCount").textContent=prefix+" "+(g.index+1)+"/"+total+" · "+g.score+" bonne(s) réponse(s)";
  $("bar").style.width=(g.index/total*100)+"%";
- const intro=g.mode==="parcours"?"🗺️ Trouve la bonne réponse pour avancer sur le chemin.":g.mode==="portes"?"🚪 Choisis la bonne porte pour continuer.":g.mode==="associations"?"🔗 Retrouve la définition qui correspond au terme.":"⭐ Réussis le plus de questions possible.";
- const labels=g.mode==="portes"?q.choices.map((x,i)=>"🚪 Porte "+(i+1)):q.choices.map((x,i)=>String.fromCharCode(65+i)+". "+x);
- $("quizArea").innerHTML='<div class="card"><p>'+intro+'</p><h2>'+esc(q.question)+'</h2><div class="answers">'+q.choices.map((a,i)=>'<button class="answer" onclick="miniGameAnswer('+i+')">'+esc(labels[i])+'</button>').join("")+'</div><div id="miniGameFeedback"></div></div>';
+ if(g.mode==="parcours"){
+  const nodes=Array.from({length:total},(_,i)=>'<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;margin:3px;background:'+(i<g.index?'#277b65':i===g.index?'#d9b45c':'#34343d')+';color:white;font-weight:bold">'+(i<g.index?'✓':i+1)+'</span>').join("");
+  $("quizCount").textContent="Étape "+(g.index+1)+" sur "+total+" · "+g.score+" étapes réussies";
+  $("quizArea").innerHTML='<div class="card" style="text-align:center"><div style="font-size:2.4rem">🗺️</div><h2>Le sentier des savoirs</h2><p>Atteins le prochain repère pour continuer ton voyage.</p><div style="margin:18px 0">'+nodes+'</div></div><div class="card"><p class="muted">ÉTAPE '+(g.index+1)+'</p><h3>'+esc(q.question)+'</h3><div class="answers">'+q.choices.map((a,i)=>'<button class="answer" onclick="miniGameAnswer('+i+')">'+esc(a)+'</button>').join("")+'</div><div id="miniGameFeedback"></div></div>';
+ }else if(g.mode==="portes"){
+  $("quizCount").textContent="Salle "+(g.index+1)+" sur "+total+" · "+g.score+" clé(s) trouvée(s)";
+  const doors=q.choices.map((a,i)=>'<button class="answer" style="min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:1rem" onclick="miniGameAnswer('+i+')"><span style="font-size:2.5rem">🚪</span><b>Porte '+String.fromCharCode(65+i)+'</b><small>Une réponse se cache ici…</small></button>').join("");
+  $("quizArea").innerHTML='<div class="card" style="text-align:center"><div style="font-size:2.4rem">🏰</div><h2>Le château des mystères</h2><p>Chaque salle cache quatre portes. Une seule te permet de trouver la clé.</p><p class="muted">Salle '+(g.index+1)+' / '+total+'</p></div><div class="card"><h3>'+esc(q.question)+'</h3><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+doors+'</div><div id="miniGameFeedback"></div></div>';
+ }else{
+  $("quizCount").textContent="Défi "+(g.index+1)+"/"+total+" · ❤️ "+g.lives+" · 🔥 Combo x"+g.streak;
+  $("quizArea").innerHTML='<div class="card" style="text-align:center"><div style="font-size:2.3rem">⚡</div><h2>Défi éclair</h2><p>Tu as trois vies. Enchaîne les bonnes réponses pour augmenter ton combo !</p><p style="font-size:1.2rem">❤️ '.repeat(g.lives)+'🖤 '.repeat(3-g.lives)+'</p><p class="muted">Meilleur combo : '+g.bestStreak+'</p></div><div class="card"><p class="muted">QUESTION '+(g.index+1)+' / '+total+'</p><h3>'+esc(q.question)+'</h3><div class="answers">'+q.choices.map((a,i)=>'<button class="answer" onclick="miniGameAnswer('+i+')">'+esc(a)+'</button>').join("")+'</div><div id="miniGameFeedback"></div></div>';
+ }
 }
 function miniGameAnswer(choice){
  const g=miniGameState;if(!g||g.locked)return;g.locked=true;
  const q=g.questions[g.index],ok=choice===q.answer;
- if(ok)g.score++;
+ if(ok){g.score++;g.streak++;g.bestStreak=Math.max(g.bestStreak,g.streak)}
+ else {g.streak=0;if(g.mode==="defi")g.lives--}
  const buttons=[...document.querySelectorAll("#quizArea .answer")];
  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");else if(i===choice&&!ok)b.classList.add("wrong")});
- $("miniGameFeedback").innerHTML='<p><b>'+(ok?"Bonne réponse ! Tu avances !":"Pas encore, voici la bonne réponse.")+'</b></p><p>'+esc(q.explanation||q.choices[q.answer])+'</p><button onclick="miniGameNext()">Continuer →</button>';
- $("quizCount").textContent="Progression · "+g.score+" / "+(g.index+1);
+ const title=ok?(g.mode==="portes"?"🔑 Bonne porte ! Tu trouves une clé.":g.mode==="defi"?"🔥 Bien joué ! Combo augmenté.":"✨ Étape franchie !"):(g.mode==="portes"?"Cette porte était piégée !":g.mode==="defi"?"💔 Tu perds une vie.":"Pas encore, regarde la correction.");
+ $("miniGameFeedback").innerHTML='<div class="card"><b>'+title+'</b><p>'+esc(q.explanation||q.choices[q.answer])+'</p><button onclick="miniGameNext()">Continuer →</button></div>';
+ $("quizCount").textContent="Score : "+g.score+" / "+(g.index+1)+(g.mode==="defi"?" · Vies : "+g.lives+" · Combo : x"+g.streak:"");
 }
 function miniGameNext(){
  if(!miniGameState)return;
  miniGameState.index++;miniGameState.locked=false;miniGameQuestion();
 }
+function renderAssociationGame(){
+ const g=miniGameState;if(!g)return;
+ const total=g.pairs.length,done=g.matched.length;
+ $("bar").style.width=(done/total*100)+"%";
+ $("quizCount").textContent=done+" / "+total+" paires trouvées · "+g.attempts+" tentative(s)";
+ const termButtons=g.terms.map((x,i)=>'<button class="answer" '+(g.matched.includes(x.pair)?'disabled style="opacity:.45;text-decoration:line-through"':g.selectedTerm===i?'style="border:2px solid #d9b45c;background:#48402c"':'')+' onclick="selectAssociationTerm('+i+')">'+esc(x.text)+'</button>').join("");
+ const defButtons=g.definitions.map((x,i)=>'<button class="answer" '+(g.matched.includes(x.pair)?'disabled style="opacity:.45;text-decoration:line-through"':g.selectedDefinition===i?'style="border:2px solid #d9b45c;background:#48402c"':'')+' onclick="selectAssociationDefinition('+i+')">'+esc(x.text)+'</button>').join("");
+ $("quizArea").innerHTML='<div class="card" style="text-align:center"><div style="font-size:2.4rem">🧩</div><h2>Relie les bonnes paires</h2><p>Sélectionne un terme à gauche, puis sa définition à droite. Pas de QCM : à toi de faire les associations !</p><p class="muted">'+done+' paire(s) sur '+total+'</p></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div class="card"><b>TERMES</b>'+termButtons+'</div><div class="card"><b>DÉFINITIONS</b>'+defButtons+'</div></div><div id="associationFeedback" class="card" style="text-align:center">'+(g.feedback||"Choisis un terme pour commencer.")+'</div>';
+ if(done===total){$("associationFeedback").innerHTML='<h3>🎉 Toutes les paires sont trouvées !</h3><button onclick="finishMiniGame()">Voir mon résultat</button>'}
+}
+function selectAssociationTerm(i){const g=miniGameState;if(!g||g.mode!=="associations"||g.matched.includes(g.terms[i].pair))return;g.selectedTerm=i;g.feedback="Maintenant, choisis la définition correspondante.";renderAssociationGame()}
+function selectAssociationDefinition(i){
+ const g=miniGameState;if(!g||g.mode!=="associations"||g.matched.includes(g.definitions[i].pair))return;
+ if(g.selectedTerm===null){g.feedback="Choisis d’abord un terme dans la colonne de gauche.";renderAssociationGame();return}
+ g.attempts++;
+ if(g.terms[g.selectedTerm].pair===g.definitions[i].pair){g.matched.push(g.terms[g.selectedTerm].pair);g.score++;g.feedback="✅ Bonne association !"}
+ else g.feedback="❌ Ce n’est pas la bonne paire. Réessaie !";
+ g.selectedTerm=null;g.selectedDefinition=null;renderAssociationGame();
+}
 function finishMiniGame(){
- const g=miniGameState,total=g.questions.length,pct=Math.round(g.score/total*100);
+ const g=miniGameState,total=g.mode==="associations"?g.pairs.length:g.questions.length,pct=Math.round(g.score/total*100);
  const stars=pct===100?3:pct>=80?2:pct>=60?1:0;
  const p=miniGameProgress();p[g.id]=p[g.id]||{};
  const previous=p[g.id][g.mode]||{};
  p[g.id][g.mode]={stars,score:g.score,total,percent:pct,completed:(previous.completed||0)+1};
  localStorage.setItem("rcMiniGameProgressV1",JSON.stringify(p));
- $("bar").style.width="100%";$("quizCount").textContent="Parcours terminé";
- $("quizArea").innerHTML='<div class="card" style="text-align:center"><div style="font-size:2.5rem">'+(stars===3?"🏆":stars===2?"🌟":stars===1?"⭐":"📚")+'</div><h2>Parcours terminé !</h2><div style="font-size:2.4rem;font-weight:850">'+g.score+'/'+total+'</div><p>'+pct+' % de bonnes réponses</p><p>'+(stars?"Tu gagnes "+stars+" étoile(s) !":"Réessaie pour gagner des étoiles.")+'</p><button onclick="startMiniGame(\''+g.id+'\',\''+g.mode+'\')">Rejouer</button><button class="secondary" onclick="openChapter(\''+g.id+'\')">Retour au cours</button></div>';
+ $("bar").style.width="100%";$("quizCount").textContent="Partie terminée";
+ const ending=g.mode==="associations"?"Tu as relié "+g.score+" paire(s) sur "+total+".":g.mode==="defi"?"Meilleur combo : x"+g.bestStreak+" · Vies restantes : "+g.lives+".":g.mode==="portes"?"Tu as trouvé "+g.score+" clé(s) dans le château.":"Tu as parcouru "+g.score+" étape(s) sur "+total+".";
+ $("quizArea").innerHTML='<div class="card" style="text-align:center"><div style="font-size:2.8rem">'+(stars===3?"🏆":stars===2?"🌟":stars===1?"⭐":"📚")+'</div><h2>'+(g.mode==="associations"?"Puzzle terminé !":"Partie terminée !")+'</h2><div style="font-size:2.4rem;font-weight:850">'+g.score+'/'+total+'</div><p>'+pct+' % de réussite</p><p>'+ending+'</p><p>'+(stars?"Tu gagnes "+stars+" étoile(s) !":"Réessaie pour gagner des étoiles.")+'</p><button onclick="startMiniGame(\''+g.id+'\',\''+g.mode+'\')">Rejouer</button><button class="secondary" onclick="openChapter(\''+g.id+'\')">Retour au cours</button></div>';
  miniGameState=null;
 }
 function startQuiz(id,only=false){let c=find(id);if(!c||!c.quiz.length)return;currentId=id;currentMode="quiz";quiz=only?missed.slice():c.quiz.slice();qi=0;score=0;missed=[];$("quizTitle").textContent=c.subject+" · "+c.title+" · QCM";show("quizPage");question()}
