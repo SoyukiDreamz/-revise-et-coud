@@ -325,9 +325,9 @@ function finishFreeMode(){$("bar").style.width="100%";let grade=Math.round(freeS
 function question(){if(qi>=quiz.length)return finish();let q=quiz[qi];$("quizCount").textContent='Question '+(qi+1)+'/'+quiz.length+' · Score '+score;$("bar").style.width=(qi/quiz.length*100)+'%';$("quizArea").innerHTML='<div style="font-size:1.15rem;font-weight:750;margin:16px 0">'+esc(q.question)+'</div><div class="answers">'+q.choices.map((a,i)=>'<button class="answer" onclick="answer('+i+')">'+String.fromCharCode(65+i)+'. '+esc(a)+'</button>').join("")+'</div><div id="feedback"></div>'}
 function answer(i){let q=quiz[qi],bs=[...document.querySelectorAll(".answer")],ok=i===q.answer;bs.forEach(b=>b.disabled=true);if(ok){score++;bs[i].classList.add("correct")}else{bs[i].classList.add("wrong");bs[q.answer].classList.add("correct");missed.push(q)}$("feedback").innerHTML='<div class="card"><b>'+(ok?'Bonne réponse !':'Pas tout à fait.')+'</b><p>'+esc(q.explanation||('Bonne réponse : '+q.choices[q.answer]))+'</p><button onclick="qi++;question()">Continuer →</button></div>';$("quizCount").textContent='Question '+(qi+1)+'/'+quiz.length+' · Score '+score}
 function finish(){$("bar").style.width="100%";let pct=Math.round(score/quiz.length*100),grade=Math.round(score/quiz.length*200)/10;$("quizCount").textContent="Terminé";$("quizArea").innerHTML='<div style="text-align:center;padding:18px"><div style="font-size:3rem">'+(pct===100?'🏆':pct>=70?'🌟':'📚')+'</div><h2>Quiz terminé !</h2><div style="font-size:2.5rem;font-weight:850">'+grade.toLocaleString("fr-FR")+'/20</div><p class="muted">'+score+'/'+quiz.length+' bonnes réponses · '+pct+'%</p><p>'+(grade>=10?"Tu as atteint la moyenne !":"Continue à réviser, tu peux progresser.")+'</p>'+(missed.length?'<p>'+missed.length+' question(s) à revoir.</p><button onclick="startQuiz(\''+currentId+'\',true)">Rejouer les erreurs</button>':'<p>Tu as réussi toutes les questions !</p>')+'<button class="secondary" onclick="startQuiz(\''+currentId+'\')">Recommencer</button><button class="secondary" onclick="openChapter(\''+currentId+'\')">Retour au chapitre</button></div>'}
-// Charge la bibliothèque partagée sans réutiliser une ancienne copie en cache.
+// Charge les cours partagés avant d'afficher les matières : pas de compteurs vides au démarrage.
 const sharedStatus=$("sharedLoadStatus");
-fetch('./shared-chapters.json?v='+Date.now(),{cache:"no-store"})
+const sharedLoad=fetch('./shared-chapters.json?v=20261229-2',{cache:"default"})
  .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()})
  .then(shared=>{
   if(!shared||!Array.isArray(shared.chapters))throw new Error("Format de bibliothèque invalide");
@@ -336,14 +336,14 @@ fetch('./shared-chapters.json?v='+Date.now(),{cache:"no-store"})
    if(local){local.subject=pub.subject;local.title=pub.title;local.content=pub.content;local.shared=true;local.quiz=pub.quiz||local.quiz||[];local.freeQuestions=pub.freeQuestions||local.freeQuestions||[];local.flashcards=pub.flashcards||local.flashcards||[]}
    else data.chapters.unshift({...pub,shared:true});
   });
-  save();render();
-  if(sharedStatus)sharedStatus.textContent=shared.chapters.length+" cours partagés chargés.";
+  save();
+  if(sharedStatus)sharedStatus.textContent=shared.chapters.length+" cours chargés.";
  })
  .catch(error=>{
-  render();
-  if(sharedStatus)sharedStatus.textContent="Impossible de charger la bibliothèque partagée. Vérifie ta connexion puis actualise la page. ("+error.message+")";
- });
-render();
+  if(sharedStatus)sharedStatus.textContent="Connexion impossible : affichage des cours déjà enregistrés. ("+error.message+")";
+ })
+ .finally(()=>{render();});
+
 
 const TOOL_PLAN_KEY="rcClassicPlan",TOOL_NOTES_KEY="rcClassicNotes",TOOL_STREAK_KEY="rcClassicVisits";
 const toolTerms=[["Fibre","Élément de base pouvant être transformé en fil."],["Fil","Ensemble de fibres assemblées ou filament continu."],["Filature","Opérations qui transforment des fibres en fils."],["Torsion","Enroulement des fibres ou des fils pour les maintenir ensemble."],["Chaîne","Fils disposés dans le sens de la longueur d'un tissu tissé."],["Trame","Fils qui traversent la chaîne dans la largeur du tissu."],["Laize","Largeur utile d'un tissu, d'une lisière à l'autre."],["Biais","Direction diagonale du tissu, à 45° de la chaîne et de la trame."],["Ourlet","Finition d'un bord replié puis maintenu par une couture."],["Surfilage","Finition qui empêche le bord du tissu de s'effilocher."],["Canette","Petite bobine qui fournit le fil inférieur d'une machine à coudre."],["Coton","Fibre naturelle végétale issue du cotonnier."],["Lin","Fibre naturelle végétale issue de la tige du lin."],["Laine","Fibre naturelle animale provenant principalement de la toison des ovins."],["Soie","Fibre naturelle animale produite par le ver à soie."],["Polyester","Fibre textile synthétique."],["Viscose","Fibre artificielle fabriquée à partir de cellulose transformée."]];
