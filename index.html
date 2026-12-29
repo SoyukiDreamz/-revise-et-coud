@@ -358,7 +358,7 @@ function answer(i){let q=quiz[qi],bs=[...document.querySelectorAll(".answer")],o
 function finish(){$("bar").style.width="100%";let pct=Math.round(score/quiz.length*100),grade=Math.round(score/quiz.length*200)/10;$("quizCount").textContent="Terminé";$("quizArea").innerHTML='<div style="text-align:center;padding:18px"><div style="font-size:3rem">'+(pct===100?'🏆':pct>=70?'🌟':'📚')+'</div><h2>Quiz terminé !</h2><div style="font-size:2.5rem;font-weight:850">'+grade.toLocaleString("fr-FR")+'/20</div><p class="muted">'+score+'/'+quiz.length+' bonnes réponses · '+pct+'%</p><p>'+(grade>=10?"Tu as atteint la moyenne !":"Continue à réviser, tu peux progresser.")+'</p>'+(missed.length?'<p>'+missed.length+' question(s) à revoir.</p><button onclick="startQuiz(\''+currentId+'\',true)">Rejouer les erreurs</button>':'<p>Tu as réussi toutes les questions !</p>')+'<button class="secondary" onclick="startQuiz(\''+currentId+'\')">Recommencer</button><button class="secondary" onclick="openChapter(\''+currentId+'\')">Retour au chapitre</button></div>'}
 // Charge les cours partagés avant d'afficher les matières : pas de compteurs vides au démarrage.
 const sharedStatus=$("sharedLoadStatus");
-const sharedLoad=fetch('./shared-chapters.json?v=20261229-2',{cache:"default"})
+const sharedLoad=fetch('./shared-chapters.json?v=20261229-3',{cache:"default"})
  .then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json()})
  .then(shared=>{
   if(!shared||!Array.isArray(shared.chapters))throw new Error("Format de bibliothèque invalide");
