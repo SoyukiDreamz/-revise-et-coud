@@ -188,7 +188,7 @@ function listChapters(){let a=data.chapters.filter(c=>c.subject===currentSubject
 function find(id){return data.chapters.find(c=>c.id===id)}
 function openChapter(id){
  const c=find(id);if(!c)return;currentId=id;
- const fq=c.freeQuestions||[],fc=c.flashcards||[],arg=JSON.stringify(id);
+ const fq=c.freeQuestions||[],fc=c.flashcards||[],arg="\'"+String(id).replace(/\\/g,"\\\\").replace(/\'/g,"\\\'")+"\'";
  $("chapterDetails").innerHTML=`
  <div class="pill">${esc(c.subject)}</div><h2>${esc(c.title)}</h2>
  <p class="muted">${c.shared?'☾ Chapitre partagé avec tous les visiteurs':'Chapitre enregistré sur cet appareil'} · ${c.content.length} caractères</p>
@@ -206,6 +206,8 @@ function openChapter(id){
  show("chapterPage");
 }
 function deleteChapter(id){if(confirm("Supprimer ce chapitre et son quiz ?")){data.chapters=data.chapters.filter(c=>c.id!==id);save();home()}}
+function setChapterStatus(id,status){const c=find(id);if(!c)return;c.status=status;save();render();}
+function toggleFavorite(id){const c=find(id);if(!c)return;c.favorite=!c.favorite;save();openChapter(id);renderChapters();}
 function startEvaluation(id){
  let c=find(id);if(!c||(c.evaluationQuestions||[]).length===0)return;
  currentId=id;currentMode="evaluation";evaluationQuestions=c.evaluationQuestions.slice();evaluationAnswers=new Array(evaluationQuestions.length).fill("");
