@@ -402,4 +402,144 @@ const rcShowWithTools=show;show=function(id){rcShowWithTools(id);$("toolsPage").
 
 
 
+
+<script>
+/* Sauvegarde automatique Révise & Coud — version locale */
+(function(){
+  const STATUS_ID = "rcAutoSaveStatus";
+  const DRAFT_KEY = "rcAutoDraftsV1";
+  const HISTORY_KEY = "rcAutoQuizHistoryV1";
+  let noteTimer = null, draftTimer = null;
+
+  function status(message, error){
+    let el = document.getElementById(STATUS_ID);
+    if(!el){
+      el = document.createElement("p");
+      el.id = STATUS_ID;
+      el.className = "muted";
+      el.style.cssText = "margin:8px 0 0;font-size:.82rem";
+      const head = document.querySelector("header .wrap");
+      if(head) head.appendChild(el);
+    }
+    el.textContent = message;
+    el.style.color = error ? "#ffb4b4" : "#aaa";
+  }
+  function read(key, fallback){
+    try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+    catch(e){ return fallback; }
+  }
+  function write(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); status("✓ Sauvegarde automatique effectuée · sur cet appareil"); return true; }
+    catch(e){ status("⚠ Sauvegarde impossible : espace de stockage indisponible.", true); return false; }
+  }
+
+  // Les sauvegardes déjà présentes dans le site restent actives et sont signalées.
+  const nativeSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(key, value){
+    nativeSetItem.call(this, key, value);
+    if(this === localStorage && /^(reviseCoudData|rcClassic|rcMiniGame|rcAuto)/.test(String(key)))
+      status("✓ Sauvegardé automatiquement · sur cet appareil");
+  };
+
+  function saveDraft(){
+    const subject = window.currentSubject;
+    const title = document.getElementById("chapterName");
+    const content = document.getElementById("courseText");
+    if(!subject || !title || !content) return;
+    const drafts = read(DRAFT_KEY, {});
+    drafts[subject] = {title:title.value, content:content.value, updatedAt:Date.now()};
+    write(DRAFT_KEY, drafts);
+  }
+  function restoreDraft(subject){
+    const drafts = read(DRAFT_KEY, {});
+    const draft = drafts[subject];
+    if(!draft) return;
+    const title = document.getElementById("chapterName");
+    const content = document.getElementById("courseText");
+    if(title && content && (!title.value && !content.value)){
+      title.value = draft.title || "";
+      content.value = draft.content || "";
+      status("✓ Brouillon récupéré automatiquement · " + subject);
+    }
+  }
+  function clearDraft(subject){
+    const drafts = read(DRAFT_KEY, {});
+    delete drafts[subject];
+    write(DRAFT_KEY, drafts);
+  }
+
+  document.addEventListener("input", function(event){
+    if(event.target && (event.target.id === "chapterName" || event.target.id === "courseText")){
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(saveDraft, 350);
+    }
+    if(event.target && event.target.id === "toolNotes"){
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(function(){
+        const selector = document.getElementById("toolNoteCourse");
+        if(!selector || !selector.value) return;
+        const notes = read("rcClassicNotes", {});
+        notes[selector.value] = event.target.value;
+        write("rcClassicNotes", notes);
+        const label = document.getElementById("toolNoteStatus");
+        if(label) label.textContent = "Notes sauvegardées automatiquement sur cet appareil.";
+      }, 350);
+    }
+  });
+
+  // Reprendre les brouillons quand on revient dans la matière.
+  if(typeof window.openSubject === "function"){
+    const oldOpenSubject = window.openSubject;
+    window.openSubject = function(subject){
+      oldOpenSubject.apply(this, arguments);
+      restoreDraft(subject);
+    };
+  }
+  if(typeof window.saveChapter === "function"){
+    const oldSaveChapter = window.saveChapter;
+    window.saveChapter = function(){
+      const subject = window.currentSubject;
+      oldSaveChapter.apply(this, arguments);
+      clearDraft(subject);
+    };
+  }
+
+  function addHistory(mode, score, total, subject, title){
+    const history = read(HISTORY_KEY, []);
+    history.unshift({mode, score, total, percent:total ? Math.round(score/total*100) : 0,
+      subject:subject || "", title:title || "", date:new Date().toISOString()});
+    write(HISTORY_KEY, history.slice(0,100));
+  }
+  if(typeof window.finish === "function"){
+    const oldFinish = window.finish;
+    window.finish = function(){
+      addHistory("QCM", window.score, window.quiz && window.quiz.length || 0,
+        (window.find && window.find(window.currentId) || {}).subject,
+        (window.find && window.find(window.currentId) || {}).title);
+      return oldFinish.apply(this, arguments);
+    };
+  }
+  if(typeof window.finishFreeMode === "function"){
+    const oldFinishFree = window.finishFreeMode;
+    window.finishFreeMode = function(){
+      addHistory("Questions libres", window.freeScore, window.freeQuestions && window.freeQuestions.length || 0,
+        (window.find && window.find(window.currentId) || {}).subject,
+        (window.find && window.find(window.currentId) || {}).title);
+      return oldFinishFree.apply(this, arguments);
+    };
+  }
+  if(typeof window.finishFlashcards === "function"){
+    const oldFinishFlash = window.finishFlashcards;
+    window.finishFlashcards = function(){
+      addHistory("Cartes mémoire", window.flashScore, window.flashcards && window.flashcards.length || 0,
+        (window.find && window.find(window.currentId) || {}).subject,
+        (window.find && window.find(window.currentId) || {}).title);
+      return oldFinishFlash.apply(this, arguments);
+    };
+  }
+
+  window.addEventListener("pagehide", function(){ saveDraft(); });
+  status("✓ Sauvegarde automatique activée · sur cet appareil");
+})();
+</script>
 </script></body></html>
